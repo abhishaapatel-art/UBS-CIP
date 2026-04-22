@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UBS Career Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FAF8F4;--cd:#F2EFE8;--cm:#EAE6DD;--w:#FFFFFF;
+  --red:#E8303A;--rs:#F5E8E9;--rm:#FBCFD1;
+  --navy:#1C2B4A;--ns:#EEF1F7;
+  --tx:#1A1A2E;--tb:#3D3D52;--tm:#6B6B82;--tl:#9898AD;
+  --br:#E4E0D8;--brl:#EDE9E1;
+  --sage:#4A7C59;--ss:#EAF3ED;--sm:#C8E0CF;
+  --amber:#C97E2A;--as:#FDF4E7;--am:#F5DCAA;
+  --steel:#3A6B8A;--sts:#E8F2F8;--stm:#BAD6E8;
+  --lav:#6B5EA8;--ls:#F0EEF8;--lm:#CFC9EE;
+  --teal:#0E9B8A;--ts:#E3F5F3;--tm2:#A0D9D3;
+  --coral:#C45C3A;--cs:#FAEDE8;--cm2:#EEC0B0;
+  --gold:#B8860B;--gs:#FFF8E1;--gm:#FFE082;
+  --sh:0 1px 4px rgba(0,0,0,.06);--shm:0 4px 16px rgba(0,0,0,.09);--shl:0 8px 28px rgba(0,0,0,.12);
+  --r:12px;--rs2:8px;--rl:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Mulish',sans-serif;background:var(--cream);color:var(--tx);min-height:100vh;display:flex;overflow:hidden;font-size:14px}
+
+/* ── SIDEBAR ── */
+.sb{width:244px;min-height:100vh;background:var(--w);border-right:1px solid var(--br);display:flex;flex-direction:column;flex-shrink:0}
+.sb-top{padding:22px 20px 16px;border-bottom:1px solid var(--brl)}
+.logo{display:flex;align-items:center;gap:9px}
+.logo-sq{width:30px;height:30px;background:var(--red);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-sq svg{width:13px;height:13px}
+.logo-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--tx)}
+.logo-sub{font-size:9px;color:var(--tl);font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin-top:1px}
+.sb-profile{padding:14px 20px;border-bottom:1px solid var(--brl);display:flex;align-items:center;gap:10px}
+.pav{width:34px;height:34px;border-radius:50%;background:var(--ns);border:2px solid var(--br);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:12px;font-weight:600;color:var(--navy);flex-shrink:0}
+.pname{font-size:12.5px;font-weight:600;color:var(--tx)}.prole{font-size:10.5px;color:var(--tm);margin-top:1px}
+.sb-nav{padding:10px 10px;flex:1;overflow-y:auto}
+.nl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tl);padding:8px 10px 5px}
+.ni{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--rs2);cursor:pointer;transition:all .14s;font-size:12px;font-weight:500;color:var(--tm);margin-bottom:1px;position:relative;user-select:none}
+.ni:hover{background:var(--cream);color:var(--tx)}.ni.active{background:var(--rs);color:var(--red);font-weight:600}
+.ni svg{width:14px;height:14px;flex-shrink:0;opacity:.6}.ni.active svg{opacity:1}
+.npill{margin-left:auto;font-size:9px;font-weight:700;padding:2px 6px;border-radius:20px;background:var(--red);color:white}
+.npill.tl2{background:var(--teal);color:white}.npill.lv{background:var(--ls);color:var(--lav)}
+.npill.go{background:var(--gs);color:var(--gold);border:1px solid var(--gm)}
+.npill.co{background:var(--cs);color:var(--coral);border:1px solid var(--cm2)}
+.sb-foot{padding:10px;border-top:1px solid var(--brl)}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{height:58px;background:var(--w);border-bottom:1px solid var(--br);display:flex;align-items:center;padding:0 28px;gap:12px;flex-shrink:0}
+.tb-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:var(--tx);flex:1}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:var(--rs2);font-size:11.5px;font-weight:600;font-family:'Mulish',sans-serif;cursor:pointer;transition:all .14s;border:none;letter-spacing:.01em}
+.b-r{background:var(--red);color:white}.b-r:hover{background:#cc2831}
+.b-o{background:var(--w);color:var(--tb);border:1.5px solid var(--br)}.b-o:hover{border-color:var(--tm);color:var(--tx)}
+.b-sage{background:var(--ss);color:var(--sage);border:1.5px solid var(--sm)}.b-sage:hover{background:var(--sm)}
+.b-steel{background:var(--sts);color:var(--steel);border:1.5px solid var(--stm)}.b-steel:hover{background:var(--stm)}
+.b-teal{background:var(--ts);color:var(--teal);border:1.5px solid var(--tm2)}.b-teal:hover{background:var(--tm2)}
+.b-lav{background:var(--ls);color:var(--lav);border:1.5px solid var(--lm)}.b-lav:hover{background:var(--lm)}
+.b-amber{background:var(--as);color:var(--amber);border:1.5px solid var(--am)}
+.b-gold{background:var(--gs);color:var(--gold);border:1.5px solid var(--gm)}
+.b-coral{background:var(--cs);color:var(--coral);border:1.5px solid var(--cm2)}
+
+/* ── PAGES ── */
+.pg{flex:1;overflow-y:auto;padding:26px 30px;display:none}.pg.active{display:block}
+.greet{margin-bottom:20px}
+.greet h2{font-family:'Playfair Display',serif;font-size:23px;font-weight:600;color:var(--tx);margin-bottom:4px}
+.greet p{font-size:13px;color:var(--tm)}
+
+/* ── CARDS ── */
+.card{background:var(--w);border:1px solid var(--br);border-radius:var(--rl);padding:20px;box-shadow:var(--sh)}
+.ct{font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--tx);margin-bottom:2px}
+.cs{font-size:11px;color:var(--tl);margin-bottom:14px}
+.stit{font-family:'Playfair Display',serif;font-size:14.5px;font-weight:600;color:var(--tx);margin-bottom:10px}
+
+/* ── STATS ── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:18px}
+.sc{background:var(--w);border:1px solid var(--br);border-radius:var(--rl);padding:15px 17px;box-shadow:var(--sh);transition:box-shadow .2s}.sc:hover{box-shadow:var(--shm)}
+.sl{font-size:10px;font-weight:600;color:var(--tl);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.sv{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;line-height:1;margin-bottom:5px}
+.sn{font-size:10.5px;color:var(--tm)}.sn strong{font-weight:600}
+.sc.r .sv{color:var(--red)}.sc.s .sv{color:var(--sage)}.sc.a .sv{color:var(--amber)}.sc.t .sv{color:var(--teal)}.sc.l .sv{color:var(--lav)}.sc.g .sv{color:var(--gold)}.sc.c .sv{color:var(--coral)}.sc.st .sv{color:var(--steel)}
+
+/* ── GRIDS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin-bottom:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:14px}
+
+/* ── PROGRESS ── */
+.skrow{margin-bottom:11px}.skrow:last-child{margin-bottom:0}
+.skh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.skn{font-size:11.5px;font-weight:500;color:var(--tb)}.skp{font-size:11.5px;font-weight:600;color:var(--tx)}
+.trk{height:5px;background:var(--cd);border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px;transition:width .8s ease}
+.f-s{background:var(--sage)}.f-st{background:var(--steel)}.f-a{background:var(--amber)}.f-r{background:var(--red)}.f-l{background:var(--lav)}.f-t{background:var(--teal)}.f-g{background:var(--gold)}.f-c{background:var(--coral)}
+
+/* ── TAGS ── */
+.tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:600}
+.t-r{background:var(--rs);color:var(--red)}.t-s{background:var(--ss);color:var(--sage)}.t-st{background:var(--sts);color:var(--steel)}.t-a{background:var(--as);color:var(--amber)}.t-l{background:var(--ls);color:var(--lav)}.t-n{background:var(--ns);color:var(--navy)}.t-t{background:var(--ts);color:var(--teal)}.t-g{background:var(--gs);color:var(--gold)}.t-c{background:var(--cs);color:var(--coral)}
+
+/* ── ACTIVITY ── */
+.ai{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--brl)}.ai:last-child{border-bottom:none}
+.ad{width:6px;height:6px;border-radius:50%;margin-top:6px;flex-shrink:0}
+.at{font-size:11.5px;color:var(--tb);line-height:1.5}.at strong{font-weight:600;color:var(--tx)}.ati{font-size:9.5px;color:var(--tl);margin-top:1px}
+
+/* ── PATH ── */
+.path{display:flex;align-items:center;overflow-x:auto;padding-bottom:4px}
+.pn{display:flex;flex-direction:column;align-items:center;min-width:82px}
+.pc{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;margin-bottom:6px;text-align:center;flex-shrink:0}
+.pc.dn{background:var(--sage);color:white}.pc.nw{background:var(--red);color:white;box-shadow:0 0 0 4px var(--rm)}.pc.ft{background:var(--cd);color:var(--tl);border:2px dashed var(--br)}
+.pco{flex:1;height:2px;min-width:12px;margin-bottom:24px}.pco.dn{background:var(--sage)}.pco.ft{background:var(--cd)}
+.plbl{font-size:9px;color:var(--tm);text-align:center;max-width:74px;line-height:1.3}.plbl.active{color:var(--tb);font-weight:600}
+
+/* ── INSIGHT BOX ── */
+.ins{border-radius:var(--r);padding:11px 14px;font-size:11.5px;color:var(--tb);line-height:1.6;margin-bottom:14px;display:flex;gap:10px;align-items:flex-start}
+.ins-i{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-size:9px;color:white;font-weight:700}
+.ins.i-st{background:var(--sts);border:1px solid var(--stm)}.ins.i-st .ins-i{background:var(--steel)}
+.ins.i-t{background:var(--ts);border:1px solid var(--tm2)}.ins.i-t .ins-i{background:var(--teal)}
+.ins.i-l{background:var(--ls);border:1px solid var(--lm)}.ins.i-l .ins-i{background:var(--lav)}
+.ins.i-g{background:var(--gs);border:1px solid var(--gm)}.ins.i-g .ins-i{background:var(--gold)}
+.ins.i-c{background:var(--cs);border:1px solid var(--cm2)}.ins.i-c .ins-i{background:var(--coral)}
+.ins.i-a{background:var(--as);border:1px solid var(--am)}.ins.i-a .ins-i{background:var(--amber)}
+.ins.i-s{background:var(--ss);border:1px solid var(--sm)}.ins.i-s .ins-i{background:var(--sage)}
+
+/* ── FILTER BAR ── */
+.fbar{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.fp{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;transition:all .13s;border:1.5px solid var(--br);color:var(--tm);background:white;font-family:'Mulish',sans-serif;user-select:none}
+.fp:hover{color:var(--tx);border-color:var(--tm)}.fp.active{background:var(--red);color:white;border-color:var(--red)}
+.srch{flex:1;max-width:240px;background:white;border:1.5px solid var(--br);border-radius:var(--rs2);padding:6px 11px;font-size:12px;color:var(--tx);font-family:'Mulish',sans-serif;outline:none}
+.srch:focus{border-color:var(--steel)}.srch::placeholder{color:var(--tl)}
+
+/* ── PROJECT CARDS ── */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.pcard{background:var(--w);border:1px solid var(--br);border-radius:var(--rl);padding:18px;cursor:pointer;transition:all .18s;box-shadow:var(--sh)}.pcard:hover{box-shadow:var(--shm);transform:translateY(-2px)}
+.pdiv{font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:6px}
+.ptit{font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--tx);margin-bottom:6px;line-height:1.35}
+.pdesc{font-size:11px;color:var(--tb);line-height:1.6;margin-bottom:11px}
+.ptags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:11px}
+.pfoot{display:flex;align-items:center;justify-content:space-between}
+.pmeta{display:flex;gap:10px}.pmi{font-size:10.5px;color:var(--tm);font-weight:500}
+.mbdg{display:inline-flex;align-items:center;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:700}
+.mh{background:var(--ss);color:var(--sage);border:1px solid var(--sm)}.mm{background:var(--as);color:var(--amber);border:1px solid var(--am)}
+
+/* ── COURSE CARDS ── */
+.ccard{background:var(--w);border:1px solid var(--br);border-radius:var(--rl);padding:14px 16px;margin-bottom:10px;display:flex;gap:13px;align-items:flex-start;cursor:pointer;transition:all .18s;box-shadow:var(--sh)}.ccard:hover{box-shadow:var(--shm)}
+.cico{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ctit{font-size:13px;font-weight:600;color:var(--tx);margin-bottom:3px}.cmeta{font-size:10.5px;color:var(--tm);display:flex;gap:10px;align-items:center;flex-wrap:wrap}.cbody{flex:1;min-width:0}.cact{flex-shrink:0;display:flex;align-items:center;gap:7px}
+
+/* ── CHAT ── */
+.coach-wrap{display:grid;grid-template-columns:1fr 278px;gap:14px;height:calc(100vh - 118px)}
+.chat-p{background:white;border:1px solid var(--br);border-radius:var(--rl);display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--sh)}
+.chat-hd{padding:12px 16px;border-bottom:1px solid var(--brl);display:flex;align-items:center;gap:10px;background:var(--cream)}
+.cav{width:32px;height:32px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:12px;font-weight:600;color:white;flex-shrink:0}
+.chat-msgs{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:11px}
+.msg{display:flex;gap:8px;max-width:85%}.msg.u{align-self:flex-end;flex-direction:row-reverse}
+.mav{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0;margin-top:2px;font-family:'Playfair Display',serif}
+.msg.ai .mav{background:var(--navy);color:white}.msg.u .mav{background:var(--red);color:white}
+.mb{padding:10px 13px;border-radius:12px;font-size:12px;line-height:1.6}
+.msg.ai .mb{background:var(--cream);border:1px solid var(--brl);border-top-left-radius:3px;color:var(--tb)}
+.msg.u .mb{background:var(--red);color:white;border-top-right-radius:3px}
+.mchips{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.mch{padding:4px 10px;background:white;border:1.5px solid var(--stm);border-radius:20px;font-size:10.5px;font-weight:600;color:var(--steel);cursor:pointer;transition:all .13s;font-family:'Mulish',sans-serif}.mch:hover{background:var(--sts)}
+.cinp-row{padding:11px 14px;border-top:1px solid var(--brl);display:flex;gap:7px;align-items:flex-end;background:var(--cream)}
+.cinp{flex:1;background:white;border:1.5px solid var(--br);border-radius:var(--rs2);padding:7px 11px;font-size:12px;color:var(--tx);font-family:'Mulish',sans-serif;resize:none;outline:none;max-height:80px;line-height:1.5}
+.cinp:focus{border-color:var(--steel)}.cinp::placeholder{color:var(--tl)}
+.sbtn{width:33px;height:33px;background:var(--navy);border:none;border-radius:var(--rs2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .14s;flex-shrink:0}.sbtn:hover{background:var(--red)}
+.coach-side{display:flex;flex-direction:column;gap:11px}
+.qq{background:white;border:1px solid var(--br);border-radius:var(--rl);padding:14px;box-shadow:var(--sh)}
+.qqt{font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:var(--tx);margin-bottom:10px}
+.qqi{padding:7px 10px;background:var(--cream);border:1px solid var(--brl);border-radius:var(--rs2);font-size:11px;color:var(--tb);cursor:pointer;margin-bottom:5px;transition:all .13s;line-height:1.4;font-weight:500}.qqi:hover{background:var(--sts);color:var(--steel);border-color:var(--stm)}.qqi:last-child{margin-bottom:0}
+
+/* ── NOTIFICATIONS ── */
+.notif{display:flex;gap:11px;padding:13px 15px;background:white;border:1px solid var(--br);border-radius:var(--rl);margin-bottom:10px;box-shadow:var(--sh);cursor:pointer;transition:box-shadow .18s}.notif:hover{box-shadow:var(--shm)}.notif.unread{border-left:3px solid var(--red)}
+.nico{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.nbody{flex:1}.ntit{font-size:12.5px;font-weight:600;color:var(--tx);margin-bottom:2px}.ndesc{font-size:11.5px;color:var(--tb);line-height:1.55}.ntime{font-size:9.5px;color:var(--tl);margin-top:3px}
+
+/* ── SKILL CHIPS ── */
+.skgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.skchip{background:white;border:1.5px solid var(--br);border-radius:var(--r);padding:11px 12px;cursor:pointer;transition:all .18s}.skchip:hover{box-shadow:var(--shm)}
+.skchip.M{border-color:var(--sm);background:var(--ss)}.skchip.L{border-color:var(--am);background:var(--as)}.skchip.G{border-color:var(--rm);background:var(--rs)}
+.cn{font-size:11.5px;font-weight:600;color:var(--tx);margin-bottom:3px}.cst{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+.skchip.M .cst{color:var(--sage)}.skchip.L .cst{color:var(--amber)}.skchip.G .cst{color:var(--red)}
+.ctrk{height:3px;background:var(--cd);border-radius:99px;margin-top:5px;overflow:hidden}.cfill{height:100%;border-radius:99px}
+.skchip.M .cfill{background:var(--sage)}.skchip.L .cfill{background:var(--amber)}.skchip.G .cfill{background:var(--red)}
+
+/* ── MENTOR CARDS ── */
+.mcard{background:white;border:1px solid var(--br);border-radius:var(--rl);overflow:hidden;cursor:pointer;transition:all .18s;box-shadow:var(--sh)}.mcard:hover{box-shadow:var(--shm);transform:translateY(-2px)}
+.mcstripe{height:4px}
+.mc-s .mcstripe{background:var(--sage)}.mc-st .mcstripe{background:var(--steel)}.mc-a .mcstripe{background:var(--amber)}.mc-l .mcstripe{background:var(--lav)}.mc-r .mcstripe{background:var(--red)}.mc-n .mcstripe{background:var(--navy)}.mc-t .mcstripe{background:var(--teal)}
+.mcbody{padding:14px 16px}
+.mchdr{display:flex;gap:10px;margin-bottom:10px}
+.maval{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:white;flex-shrink:0}
+.mc-s .maval{background:var(--sage)}.mc-st .maval{background:var(--steel)}.mc-a .maval{background:var(--amber)}.mc-l .maval{background:var(--lav)}.mc-r .maval{background:var(--red)}.mc-n .maval{background:var(--navy)}.mc-t .maval{background:var(--teal)}
+.mcinfo{flex:1;min-width:0}
+.mcname{font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:var(--tx)}.mctit{font-size:10.5px;color:var(--tm);line-height:1.4;margin-top:1px}.mcdiv{font-size:9px;color:var(--tl);margin-top:1px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.mcscore{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;flex-shrink:0;padding-top:1px}
+.mc-s .mcscore{color:var(--sage)}.mc-st .mcscore{color:var(--steel)}.mc-a .mcscore{color:var(--amber)}.mc-l .mcscore{color:var(--lav)}.mc-r .mcscore{color:var(--red)}.mc-n .mcscore{color:var(--navy)}.mc-t .mcscore{color:var(--teal)}
+.mcbio{font-size:11px;color:var(--tb);line-height:1.6;margin-bottom:10px}.mctags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:11px}
+.mcstats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:10px 16px;background:var(--cream);border-top:1px solid var(--brl)}
+.mcs{text-align:center}.mcsv{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--tx)}.mcsl{font-size:8.5px;color:var(--tl);text-transform:uppercase;letter-spacing:.07em;margin-top:1px}
+.mcfoot{padding:10px 16px;border-top:1px solid var(--brl);display:flex;justify-content:space-between;align-items:center}
+.avail{font-size:10.5px;color:var(--tm);font-weight:500;display:flex;align-items:center;gap:4px}.avdot{width:5px;height:5px;border-radius:50%}.avdot.g{background:var(--sage)}.avdot.a{background:var(--amber)}
+
+/* ── REVERSE MENTORSHIP ── */
+.rmcard{background:white;border:1px solid var(--br);border-radius:var(--rl);padding:15px 17px;margin-bottom:10px;box-shadow:var(--sh);cursor:pointer;transition:all .18s;display:flex;gap:13px;align-items:flex-start}.rmcard:hover{box-shadow:var(--shm)}
+.rmav{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:white;flex-shrink:0}
+.rmname{font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:var(--tx);margin-bottom:1px}
+.rmrole{font-size:10.5px;color:var(--tm);margin-bottom:7px}.rmtopic{font-size:11px;color:var(--tb);line-height:1.55;margin-bottom:8px}
+.rmact{flex-shrink:0;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+
+/* ── SHADOW DAY ── */
+.shcard{background:white;border:1px solid var(--br);border-radius:var(--rl);padding:16px 18px;margin-bottom:10px;box-shadow:var(--sh);cursor:pointer;transition:all .18s;display:flex;gap:13px;align-items:flex-start}.shcard:hover{box-shadow:var(--shm);transform:translateY(-1px)}
+.shav{width:44px;height:44px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:white;flex-shrink:0}
+.shname{font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:var(--tx);margin-bottom:1px}
+.shrole{font-size:10.5px;color:var(--tm);margin-bottom:6px}.shdesc{font-size:11px;color:var(--tb);line-height:1.55;margin-bottom:8px}
+.shmeta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.shmi{font-size:10.5px;color:var(--tm);font-weight:500}
+.shact{flex-shrink:0;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+
+/* ── CAREER FORECAST ── */
+.scenario-card{background:white;border:2px solid var(--br);border-radius:var(--rl);padding:18px;cursor:pointer;transition:all .2s;box-shadow:var(--sh);position:relative;overflow:hidden}
+.scenario-card:hover{box-shadow:var(--shm);transform:translateY(-2px)}
+.scenario-card.active-sc{border-color:var(--navy)}
+.sc-tag{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.sc-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--tx);margin-bottom:6px}
+.sc-time{font-size:24px;font-weight:700;font-family:'Playfair Display',serif;margin-bottom:4px}
+.sc-desc{font-size:11px;color:var(--tm);line-height:1.55;margin-bottom:12px}
+.sc-reqs{font-size:11px;color:var(--tb);display:flex;flex-direction:column;gap:5px}
+.sc-req{display:flex;gap:7px;align-items:flex-start}
+.req-dot{width:6px;height:6px;border-radius:50%;margin-top:4px;flex-shrink:0}
+
+.forecast-chart{height:180px;background:var(--cream);border-radius:var(--r);border:1px solid var(--brl);position:relative;overflow:hidden;margin-bottom:16px}
+.fc-line{position:absolute;bottom:0;left:0;right:0;height:100%}
+
+/* ── 100-DAY CHALLENGE ── */
+.day-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:14px}
+.day-cell{aspect-ratio:1;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;cursor:pointer;transition:all .15s}
+.day-cell.done{background:var(--sage);color:white}
+.day-cell.active-d{background:var(--red);color:white;box-shadow:0 0 0 2px var(--rm)}
+.day-cell.future-d{background:var(--cd);color:var(--tl)}
+.day-cell.locked{background:var(--cd);color:var(--br);cursor:default}
+
+.challenge-card{background:white;border:1px solid var(--br);border-radius:var(--r);padding:13px 15px;margin-bottom:8px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--sh);transition:all .18s;cursor:pointer}.challenge-card:hover{box-shadow:var(--shm)}
+.ch-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.ch-body{flex:1}.ch-title{font-size:12.5px;font-weight:600;color:var(--tx);margin-bottom:2px}.ch-desc{font-size:11px;color:var(--tm);line-height:1.45}
+.ch-status{flex-shrink:0;display:flex;align-items:center;gap:6px}
+.badge-mini{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px}
+
+/* ── TIMELINE ── */
+.tl{display:flex;flex-direction:column}
+.tli{display:flex;gap:10px;padding:8px 0;position:relative}.tli:not(:last-child)::after{content:'';position:absolute;left:11px;top:27px;bottom:0;width:1px;background:var(--br)}
+.tld{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;z-index:1}
+.tld.dn{background:var(--sage);color:white}.tld.nw{background:var(--red);color:white}.tld.up{background:var(--cd);color:var(--tl);border:2px dashed var(--br)}
+.tlt{font-size:12px;font-weight:600;color:var(--tx);margin-bottom:1px;padding-top:3px}.tld2{font-size:10.5px;color:var(--tm);line-height:1.45}.tldt{font-size:9.5px;color:var(--tl);margin-top:1px}.tlc{flex:1}
+
+/* ── MODALS ── */
+.ov{position:fixed;inset:0;background:rgba(28,43,74,.42);backdrop-filter:blur(3px);z-index:200;display:none;align-items:center;justify-content:center}.ov.open{display:flex}
+.modal{background:white;border:1px solid var(--br);border-radius:var(--rl);width:520px;max-width:92vw;max-height:88vh;overflow-y:auto;padding:24px 26px;position:relative;box-shadow:var(--shl)}
+.mc2{position:absolute;top:13px;right:13px;width:26px;height:26px;background:var(--cream);border:1px solid var(--br);border-radius:var(--rs2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;color:var(--tm);transition:all .13s}.mc2:hover{background:var(--cd);color:var(--tx)}
+.meye{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--tl);margin-bottom:3px}
+.mtit{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--tx);margin-bottom:12px}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.ic{background:var(--cream);border-radius:var(--rs2);padding:9px 11px}
+.icl{font-size:9px;color:var(--tl);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}.icv{font-size:12px;font-weight:600;color:var(--tx)}
+.mdiv{height:1px;background:var(--brl);margin:13px 0}
+.why{display:flex;gap:8px;padding:8px 10px;background:var(--cream);border-radius:var(--rs2);margin-bottom:6px;font-size:11.5px;color:var(--tb);line-height:1.55;border-left:2px solid var(--br)}
+.slotgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}
+.slot{padding:9px;background:var(--cream);border:1.5px solid var(--br);border-radius:var(--rs2);cursor:pointer;text-align:center;transition:all .13s}.slot:hover{border-color:var(--steel);background:var(--sts)}.slot.sel{border-color:var(--navy);background:var(--ns)}
+.sd{font-size:11px;font-weight:600;color:var(--tx)}.st{font-size:10px;color:var(--tm);margin-top:1px}
+
+/* ── LEADER ── */
+.lmr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--brl)}.lmr:last-child{border-bottom:none}
+.lmav{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;flex-shrink:0;font-family:'Playfair Display',serif}
+.lmn{font-size:12px;font-weight:600;color:var(--tx)}.lmr2{font-size:10.5px;color:var(--tm)}.lmi{flex:1}
+.rtag{padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700}
+.rl{background:var(--ss);color:var(--sage)}.rm2{background:var(--as);color:var(--amber)}.rh{background:var(--rs);color:var(--red)}
+
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--cd);border-radius:99px}
+@keyframes fup{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.pg.active>*{animation:fup .28s ease both}
+.pg.active>*:nth-child(2){animation-delay:.04s}.pg.active>*:nth-child(3){animation-delay:.08s}
+.pg.active>*:nth-child(4){animation-delay:.12s}.pg.active>*:nth-child(5){animation-delay:.16s}
+</style>
+</head>
+<body>
+
+<!-- ═══ SIDEBAR ═══ -->
+<nav class="sb">
+  <div class="sb-top">
+    <div class="logo">
+      <div class="logo-sq"><svg viewBox="0 0 13 13" fill="none"><path d="M6.5 1L11 6.5L6.5 12L2 6.5Z" fill="white"/></svg></div>
+      <div><div class="logo-name">UBS CIP</div><div class="logo-sub">Career Intelligence</div></div>
+    </div>
+  </div>
+  <div class="sb-profile"><div class="pav">AS</div><div><div class="pname">Alex Soh</div><div class="prole">Software Engineer, Year 2</div></div></div>
+  <div class="sb-nav">
+    <div class="nl">My Career</div>
+    <div class="ni active" onclick="go('home')"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>Overview</div>
+    <div class="ni" onclick="go('skills')"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.8 4.2L14 6l-3 2.9.7 4.1L8 11l-3.7 2 .7-4.1L2 6l4.2-.8z"/></svg>Skill Graph</div>
+    <div class="ni" onclick="go('forecast')"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 12L5 7l3 3 3-5 3 3"/><path d="M1 14h14"/></svg>Career Forecast<span class="npill go">New</span></div>
+    <div class="ni" onclick="go('challenge')"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l2 5h5l-4 3 1.5 5L8 11l-4.5 3L5 9 1 6h5z"/></svg>100-Day Challenge<span class="npill co">Day 23</span></div>
+    <div class="nl" style="margin-top:8px">Opportunities</div>
+    <div class="ni" onclick="go('marketplace')"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 1h2l2.5 8h7l1.5-5H4.5"/><circle cx="6" cy="13" r="1.2"/><circle cx="11" cy="13" r="1.2"/></svg>Project Marketplace<span class="npill">3</span></div>
+    <div class="ni" onclick="go('shadow')"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a5 5 0 110 10A5 5 0 018 1zM3 14s0-3 5-3 5 3 5 3"/><path d="M11 5l3-2"/></svg>Shadow Day<span class="npill go">New</span></div>
+    <div class="nl" style="margin-top:8px">People</div>
+    <div class="ni" onclick="go('mentorship')"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="5" r="2.5"/><path d="M1 13c0-2.2 2-3.5 4.5-3.5S10 10.8 10 13"/><circle cx="12" cy="7" r="2"/><path d="M10.5 13c0-1.5 1-2.5 2.5-2.5"/></svg>Mentorship<span class="npill lv">1</span></div>
+    <div class="ni" onclick="go('reverse')"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="5" r="3"/><path d="M2 14s-1-5 6-5 6 5 6 5"/><path d="M12 2l2 2-2 2M14 4h-4"/></svg>Reverse Mentorship<span class="npill tl2">New</span></div>
+    <div class="ni" onclick="go('coach')"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M13 2H3a1 1 0 00-1 1v8a1 1 0 001 1h3l2 2 2-2h3a1 1 0 001-1V3a1 1 0 00-1-1z"/></svg>Career Coach</div>
+    <div class="nl" style="margin-top:8px">For Leaders</div>
+    <div class="ni" onclick="go('leader')"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5" cy="5" r="2.5"/><circle cx="11" cy="5" r="2.5"/><path d="M1 14c0-2.5 2-4 4-4m6 0c2 0 4 1.5 4 4"/></svg>Team View</div>
+  </div>
+  <div class="sb-foot"><div class="ni"><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="2.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2"/></svg>Settings</div></div>
+</nav>
+
+<!-- ═══ MAIN ═══ -->
+<main class="main">
+  <header class="topbar">
+    <div class="tb-title" id="pt">Dashboard Overview</div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="btn b-o" style="font-size:11px">Download Report</button>
+      <button class="btn b-r" onclick="oM('nominate-m')">Apply for a Project</button>
+      <div style="cursor:pointer;position:relative" onclick="go('notifs')"><svg width="18" height="18" viewBox="0 0 16 16" fill="var(--tm)"><path d="M8 1a5 5 0 00-5 5v3l-1.5 2H14.5L13 9V6a5 5 0 00-5-5zm-1.5 12.5a1.5 1.5 0 003 0"/></svg><span style="position:absolute;top:-2px;right:-2px;width:7px;height:7px;background:var(--red);border-radius:50%;border:2px solid white"></span></div>
+      <div class="pav" style="cursor:pointer">AS</div>
+    </div>
+  </header>
+
+  <!-- ═══ OVERVIEW ═══ -->
+  <div id="pg-home" class="pg active">
+    <div class="greet"><h2>Good morning, Alex</h2><p>Here is your career snapshot for this week. Two new project matches and a Shadow Day booking just opened up.</p></div>
+    <div class="stats">
+      <div class="sc r"><div class="sl">Skills Mastered</div><div class="sv">14</div><div class="sn"><strong>2 new</strong> this quarter</div></div>
+      <div class="sc s"><div class="sl">Career Progress</div><div class="sv">68%</div><div class="sn">Toward <strong>Senior SWE</strong></div></div>
+      <div class="sc c"><div class="sl">100-Day Challenge</div><div class="sv">Day 23</div><div class="sn"><strong>3 goals</strong> completed this week</div></div>
+      <div class="sc t"><div class="sl">Reverse Mentor</div><div class="sv">33%</div><div class="sn">AI Translator — <strong>1 of 3</strong> done</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+        <div><div class="ct">Your Career Pathway</div><div class="cs">Based on your Skill Graph and UBS Singapore's internal role taxonomy</div></div>
+        <button class="btn b-o" style="font-size:11px" onclick="go('skills')">See full map</button>
+      </div>
+      <div class="path">
+        <div class="pn"><div class="pc dn">Done</div><div class="plbl">Graduate Analyst</div></div><div class="pco dn"></div>
+        <div class="pn"><div class="pc dn">Done</div><div class="plbl">SWE I</div></div><div class="pco dn"></div>
+        <div class="pn"><div class="pc nw">Now</div><div class="plbl active">SWE II</div></div><div class="pco ft"></div>
+        <div class="pn"><div class="pc ft">2025</div><div class="plbl">Senior SWE</div></div><div class="pco ft"></div>
+        <div class="pn"><div class="pc ft">2027</div><div class="plbl">Lead Engineer</div></div><div class="pco ft"></div>
+        <div class="pn"><div class="pc ft">2030</div><div class="plbl">Eng. Director</div></div>
+      </div>
+      <div style="margin-top:13px;padding-top:12px;border-top:1px solid var(--brl);display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+        <div><div style="font-size:9px;color:var(--tl);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px">Next step</div><div style="font-size:12px;font-weight:600;color:var(--tx)">Complete AI / ML Foundations to unlock the Senior pathway</div></div>
+        <div><div style="font-size:9px;color:var(--tl);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px">Fastest route</div><div style="font-size:12px;font-weight:600;color:var(--sage)" onclick="go('forecast')" style="cursor:pointer">View your Career Forecast for 3 scenarios →</div></div>
+        <div style="margin-left:auto;display:flex;gap:7px">
+          <button class="btn b-sage" onclick="go('skills')">Skill gaps</button>
+          <button class="btn b-gold" onclick="go('forecast')">Forecast</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="ct">Skills at a Glance</div><div class="cs">Top 5 skills for Senior SWE</div>
+        <div class="skrow"><div class="skh"><span class="skn">Python and Backend</span><span class="skp">92%</span></div><div class="trk"><div class="fill f-s" style="width:92%"></div></div></div>
+        <div class="skrow"><div class="skh"><span class="skn">Cloud Infrastructure (AWS)</span><span class="skp">74%</span></div><div class="trk"><div class="fill f-st" style="width:74%"></div></div></div>
+        <div class="skrow"><div class="skh"><span class="skn">Machine Learning and AI</span><span class="skp">42%</span></div><div class="trk"><div class="fill f-a" style="width:42%"></div></div></div>
+        <div class="skrow"><div class="skh"><span class="skn">Financial Domain Knowledge</span><span class="skp">58%</span></div><div class="trk"><div class="fill f-r" style="width:58%"></div></div></div>
+        <div class="skrow"><div class="skh"><span class="skn">AI Facilitation (Reverse Mentor)</span><span class="skp">33%</span></div><div class="trk"><div class="fill f-t" style="width:33%"></div></div></div>
+      </div>
+      <div class="card">
+        <div class="ct">Recent Activity</div><div class="cs">What happened on your profile lately</div>
+        <div class="ai"><div class="ad" style="background:var(--coral)"></div><div><div class="at"><strong>100-Day Challenge</strong> — Goal 3 completed: Attended cross-team stand-up in Risk</div><div class="ati">Today</div></div></div>
+        <div class="ai"><div class="ad" style="background:var(--teal)"></div><div><div class="at"><strong>Reverse Mentor session 1</strong> — AI Landscape Overview with Sarah Chen, MD Wealth Mgmt</div><div class="ati">Yesterday</div></div></div>
+        <div class="ai"><div class="ad" style="background:var(--gold)"></div><div><div class="at"><strong>Shadow Day booked</strong> — Half day with Priya Mehta, Risk Division, 22 April</div><div class="ati">2 days ago</div></div></div>
+        <div class="ai"><div class="ad" style="background:var(--steel)"></div><div><div class="at"><strong>New project match</strong> — AI Trade Monitoring, Group Ops Technology</div><div class="ati">3 days ago</div></div></div>
+        <div class="ai"><div class="ad" style="background:var(--amber)"></div><div><div class="at"><strong>Manager endorsement</strong> — Wei L. verified your Cloud Architecture skill</div><div class="ati">1 week ago</div></div></div>
+      </div>
+    </div>
+
+    <!-- USP features strip -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+      <div class="card" style="cursor:pointer;border-top:3px solid var(--gold)" onclick="go('forecast')">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--gold);margin-bottom:6px">Career Forecast</div>
+        <div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--tx);margin-bottom:4px">3 routes to Senior SWE</div>
+        <div style="font-size:11px;color:var(--tm)">Fast track: 14 months · Steady: 20 months · Exploratory: 28 months</div>
+      </div>
+      <div class="card" style="cursor:pointer;border-top:3px solid var(--coral)" onclick="go('challenge')">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--coral);margin-bottom:6px">100-Day Challenge</div>
+        <div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--tx);margin-bottom:4px">Day 23 of 100</div>
+        <div style="font-size:11px;color:var(--tm)">Goal 3 complete · Next: Attend an internal tech talk</div>
+      </div>
+      <div class="card" style="cursor:pointer;border-top:3px solid var(--gold)" onclick="go('shadow')">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--gold);margin-bottom:6px">Shadow Day</div>
+        <div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--tx);margin-bottom:4px">Next: Risk Division</div>
+        <div style="font-size:11px;color:var(--tm)">Half day with Priya Mehta · 22 April 2026</div>
+      </div>
+      <div class="card" style="cursor:pointer;border-top:3px solid var(--teal)" onclick="go('reverse')">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--teal);margin-bottom:6px">Reverse Mentorship</div>
+        <div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--tx);margin-bottom:4px">AI Translator — 33%</div>
+        <div style="font-size:11px;color:var(--tm)">Session 2 with Sarah Chen — 18 April</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SKILL GRAPH ═══ -->
+  <div id="pg-skills" class="pg">
+    <div class="greet"><h2>Your Skill Graph</h2><p>47 skills mapped against the Senior Software Engineer pathway. Last updated today.</p></div>
+    <div class="ins i-st"><div class="ins-i">★</div><div>You are <strong>3 skills away</strong> from Senior SWE — Machine Learning, Advanced System Design, and Risk Domain Knowledge. Your Reverse Mentorship sessions are already earning leadership credit in parallel.</div></div>
+    <div class="g2">
+      <div class="card">
+        <div class="ct">Technical Skills</div><div class="cs">18 skills mapped in this category</div>
+        <div style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--sage);margin-bottom:8px">Mastered</div>
+        <div class="skgrid" style="margin-bottom:12px">
+          <div class="skchip M"><div class="cn">Python</div><div class="cst">Mastered</div><div class="ctrk"><div class="cfill" style="width:92%"></div></div></div>
+          <div class="skchip M"><div class="cn">REST APIs</div><div class="cst">Mastered</div><div class="ctrk"><div class="cfill" style="width:88%"></div></div></div>
+          <div class="skchip M"><div class="cn">SQL</div><div class="cst">Mastered</div><div class="ctrk"><div class="cfill" style="width:85%"></div></div></div>
+          <div class="skchip M"><div class="cn">Git / CI/CD</div><div class="cst">Mastered</div><div class="ctrk"><div class="cfill" style="width:90%"></div></div></div>
+          <div class="skchip M"><div class="cn">Docker</div><div class="cst">Mastered</div><div class="ctrk"><div class="cfill" style="width:78%"></div></div></div>
+          <div class="skchip M"><div class="cn">Microservices</div><div class="cst">Mastered</div><div class="ctrk"><div class="cfill" style="width:82%"></div></div></div>
+        </div>
+        <div style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--amber);margin-bottom:8px">In Progress</div>
+        <div class="skgrid" style="margin-bottom:12px">
+          <div class="skchip L"><div class="cn">AWS Cloud</div><div class="cst">74% done</div><div class="ctrk"><div class="cfill" style="width:74%"></div></div></div>
+          <div class="skchip L"><div class="cn">Machine Learning</div><div class="cst">42% done</div><div class="ctrk"><div class="cfill" style="width:42%"></div></div></div>
+          <div class="skchip L"><div class="cn">System Design</div><div class="cst">60% done</div><div class="ctrk"><div class="cfill" style="width:60%"></div></div></div>
+        </div>
+        <div style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin-bottom:8px">Gaps to close</div>
+        <div class="skgrid" style="margin-bottom:0">
+          <div class="skchip G"><div class="cn">AI Model Deploy</div><div class="cst">Start now</div><div class="ctrk"><div class="cfill" style="width:12%"></div></div></div>
+          <div class="skchip G"><div class="cn">Kubernetes</div><div class="cst">Start now</div><div class="ctrk"><div class="cfill" style="width:15%"></div></div></div>
+          <div class="skchip G"><div class="cn">Risk Knowledge</div><div class="cst">Start now</div><div class="ctrk"><div class="cfill" style="width:20%"></div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ct">Leadership and Human Skills</div><div class="cs">Includes skills earned through Reverse Mentorship and Shadow Days</div>
+        <div style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin-bottom:8px">Earned via Reverse Mentorship — unique to CIP</div>
+        <div class="skgrid" style="grid-template-columns:1fr 1fr;margin-bottom:12px">
+          <div class="skchip" style="border-color:var(--tm2);background:var(--ts)"><div class="cn">AI Facilitation</div><div class="cst" style="color:var(--teal)">Session 1 verified</div><div class="ctrk"><div class="cfill" style="width:33%;background:var(--teal)"></div></div></div>
+          <div class="skchip" style="border-color:var(--tm2);background:var(--ts)"><div class="cn">Upward Comms</div><div class="cst" style="color:var(--teal)">In progress</div><div class="ctrk"><div class="cfill" style="width:40%;background:var(--teal)"></div></div></div>
+        </div>
+        <div style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:8px">Earned via Shadow Days</div>
+        <div class="skgrid" style="grid-template-columns:1fr 1fr;margin-bottom:12px">
+          <div class="skchip" style="border-color:var(--gm);background:var(--gs)"><div class="cn">Risk Domain Basics</div><div class="cst" style="color:var(--gold)">1 shadow done</div><div class="ctrk"><div class="cfill" style="width:20%;background:var(--gold)"></div></div></div>
+          <div class="skchip" style="border-color:var(--gm);background:var(--gs)"><div class="cn">Cross-Div Networking</div><div class="cst" style="color:var(--gold)">Building</div><div class="ctrk"><div class="cfill" style="width:25%;background:var(--gold)"></div></div></div>
+        </div>
+        <div style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--sage);margin-bottom:8px">Mastered</div>
+        <div class="skgrid" style="grid-template-columns:1fr 1fr;margin-bottom:0">
+          <div class="skchip M"><div class="cn">Team Collaboration</div><div class="cst">Mastered</div><div class="ctrk"><div class="cfill" style="width:90%"></div></div></div>
+          <div class="skchip M"><div class="cn">Problem Solving</div><div class="cst">Mastered</div><div class="ctrk"><div class="cfill" style="width:88%"></div></div></div>
+          <div class="skchip M"><div class="cn">Written Comms</div><div class="cst">Mastered</div><div class="ctrk"><div class="cfill" style="width:82%"></div></div></div>
+          <div class="skchip M"><div class="cn">Agile and Scrum</div><div class="cst">Mastered</div><div class="ctrk"><div class="cfill" style="width:86%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CAREER FORECAST ═══ -->
+  <div id="pg-forecast" class="pg">
+    <div class="greet"><h2>Career Forecast</h2><p>Pick a destination. The AI maps three different routes to get there, showing exactly what each path requires.</p></div>
+
+    <div class="ins i-g"><div class="ins-i">★</div><div>This is a <strong>UBS CIP exclusive</strong>. Unlike a static career ladder, the Forecast updates as your skills change. Every course you complete, every project you finish, every Shadow Day you attend shifts the timeline in real time.</div></div>
+
+    <!-- Destination picker -->
+    <div class="card" style="margin-bottom:14px">
+      <div class="ct">Where do you want to go?</div><div class="cs">Select a target role — the AI will map your three routes</div>
+      <div class="g4" style="margin-bottom:0">
+        <div id="dest-1" class="scenario-card active-sc" onclick="setDest(1)" style="padding:12px 14px">
+          <div class="sc-tag" style="color:var(--navy)">Current target</div>
+          <div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--tx)">Senior Software Engineer</div>
+          <div style="font-size:11px;color:var(--tm);margin-top:3px">Group Ops and Technology · Singapore</div>
+        </div>
+        <div id="dest-2" class="scenario-card" onclick="setDest(2)" style="padding:12px 14px">
+          <div class="sc-tag" style="color:var(--amber)">Exploring</div>
+          <div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--tx)">Lead ML Engineer</div>
+          <div style="font-size:11px;color:var(--tm);margin-top:3px">Group Ops and Technology · Singapore</div>
+        </div>
+        <div id="dest-3" class="scenario-card" onclick="setDest(3)" style="padding:12px 14px">
+          <div class="sc-tag" style="color:var(--steel)">Stretch goal</div>
+          <div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--tx)">VP Engineering, IB Tech</div>
+          <div style="font-size:11px;color:var(--tm);margin-top:3px">Investment Bank · Singapore</div>
+        </div>
+        <div id="dest-4" class="scenario-card" onclick="setDest(4)" style="padding:12px 14px">
+          <div class="sc-tag" style="color:var(--lav)">Long horizon</div>
+          <div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--tx)">Engineering Director</div>
+          <div style="font-size:11px;color:var(--tm);margin-top:3px">Any Division · Singapore</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Three scenarios -->
+    <div id="forecast-target-label" style="font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--tx);margin-bottom:12px">Three routes to <span id="ft-name">Senior Software Engineer</span></div>
+
+    <div class="g3">
+      <div class="scenario-card" style="border-color:var(--sm)">
+        <div style="height:4px;background:var(--sage);margin:-18px -18px 14px;border-radius:var(--rl) var(--rl) 0 0"></div>
+        <div class="sc-tag" style="color:var(--sage)">Fast Track</div>
+        <div class="sc-title">High intensity, targeted</div>
+        <div class="sc-time" style="color:var(--sage)" id="ft-fast">14 months</div>
+        <div class="sc-desc">Focus exclusively on the 3 critical skill gaps. Take on 2 stretch projects in parallel. Sacrifice some breadth for speed. Best if Senior SWE is the clear goal.</div>
+        <div style="padding:10px;background:var(--ss);border-radius:var(--rs2);font-size:11px;color:var(--tb);margin-bottom:11px">
+          <div style="font-weight:600;color:var(--sage);margin-bottom:5px">What this requires</div>
+          <div class="sc-reqs">
+            <div class="sc-req"><div class="req-dot" style="background:var(--sage)"></div><div>Complete AI/ML Foundations within 2 months</div></div>
+            <div class="sc-req"><div class="req-dot" style="background:var(--sage)"></div><div>Complete AWS Pro cert by Month 4</div></div>
+            <div class="sc-req"><div class="req-dot" style="background:var(--sage)"></div><div>Complete 2 stretch projects — including AI Trade Monitoring</div></div>
+            <div class="sc-req"><div class="req-dot" style="background:var(--sage)"></div><div>Join ARB Shadow Programme in May</div></div>
+          </div>
+        </div>
+        <button class="btn b-sage" style="width:100%;justify-content:center" onclick="oM('forecast-m')">Build this plan</button>
+      </div>
+
+      <div class="scenario-card" style="border-color:var(--stm)">
+        <div style="height:4px;background:var(--steel);margin:-18px -18px 14px;border-radius:var(--rl) var(--rl) 0 0"></div>
+        <div class="sc-tag" style="color:var(--steel)">Steady Path</div>
+        <div class="sc-title">Balanced, sustainable</div>
+        <div class="sc-time" style="color:var(--steel)" id="ft-steady">20 months</div>
+        <div class="sc-desc">Close gaps at a manageable pace. Take on one stretch project at a time. Use Shadow Days and Reverse Mentorship alongside technical skills. Good work-life balance maintained.</div>
+        <div style="padding:10px;background:var(--sts);border-radius:var(--rs2);font-size:11px;color:var(--tb);margin-bottom:11px">
+          <div style="font-weight:600;color:var(--steel);margin-bottom:5px">What this requires</div>
+          <div class="sc-reqs">
+            <div class="sc-req"><div class="req-dot" style="background:var(--steel)"></div><div>One focused course per quarter</div></div>
+            <div class="sc-req"><div class="req-dot" style="background:var(--steel)"></div><div>One stretch project per 6 months</div></div>
+            <div class="sc-req"><div class="req-dot" style="background:var(--steel)"></div><div>2 Shadow Days and full Reverse Mentor badge</div></div>
+            <div class="sc-req"><div class="req-dot" style="background:var(--steel)"></div><div>Regular 1-on-1 check-ins with Li Lin</div></div>
+          </div>
+        </div>
+        <button class="btn b-steel" style="width:100%;justify-content:center" onclick="oM('forecast-m')">Build this plan</button>
+      </div>
+
+      <div class="scenario-card" style="border-color:var(--lm)">
+        <div style="height:4px;background:var(--lav);margin:-18px -18px 14px;border-radius:var(--rl) var(--rl) 0 0"></div>
+        <div class="sc-tag" style="color:var(--lav)">Exploratory</div>
+        <div class="sc-title">Breadth before depth</div>
+        <div class="sc-time" style="color:var(--lav)" id="ft-exp">28 months</div>
+        <div class="sc-desc">Use the extra time to explore two or three divisions via Shadow Days and the Project Marketplace. Build a richer profile and clearer sense of where you want to go long-term before committing.</div>
+        <div style="padding:10px;background:var(--ls);border-radius:var(--rs2);font-size:11px;color:var(--tb);margin-bottom:11px">
+          <div style="font-weight:600;color:var(--lav);margin-bottom:5px">What this requires</div>
+          <div class="sc-reqs">
+            <div class="sc-req"><div class="req-dot" style="background:var(--lav)"></div><div>4+ Shadow Days across different divisions</div></div>
+            <div class="sc-req"><div class="req-dot" style="background:var(--lav)"></div><div>3+ cross-divisional projects in the Marketplace</div></div>
+            <div class="sc-req"><div class="req-dot" style="background:var(--lav)"></div><div>2 mentor relationships — technical and domain</div></div>
+            <div class="sc-req"><div class="req-dot" style="background:var(--lav)"></div><div>Full Reverse Mentor badge (all 3 sessions)</div></div>
+          </div>
+        </div>
+        <button class="btn b-lav" style="width:100%;justify-content:center" onclick="oM('forecast-m')">Build this plan</button>
+      </div>
+    </div>
+
+    <div class="ins i-a"><div class="ins-i">!</div><div>These timelines are live estimates based on your current skill completion rate, learning hours, and project activity. They update automatically as you make progress. The Steady Path is the default recommendation for most engineers at your stage.</div></div>
+  </div>
+
+  <!-- ═══ 100-DAY CHALLENGE ═══ -->
+  <div id="pg-challenge" class="pg">
+    <div class="greet"><h2>100-Day Challenge</h2><p>Your structured first-100-days programme. Ten micro-goals across skills, relationships, and cross-team exposure — designed to give your first three months a narrative and a finish line.</p></div>
+
+    <div class="ins i-c"><div class="ins-i">★</div><div>Research consistently shows that Gen Z employees who feel momentum in their first 100 days are <strong>significantly more likely to stay</strong> past 18 months. This challenge is designed to create that momentum deliberately.</div></div>
+
+    <!-- Progress overview -->
+    <div class="g2" style="margin-bottom:14px">
+      <div class="card">
+        <div class="ct">Your Progress</div><div class="cs">Day 23 of 100 — you are ahead of pace</div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--brl)">
+          <div style="text-align:center;min-width:64px">
+            <div style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--coral);line-height:1">23</div>
+            <div style="font-size:10px;color:var(--tl);text-transform:uppercase;letter-spacing:.07em">Days done</div>
+          </div>
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--tl);margin-bottom:4px"><span>Overall progress</span><span>23%</span></div>
+            <div class="trk" style="height:8px"><div class="fill f-c" style="width:23%"></div></div>
+            <div style="font-size:11px;color:var(--tm);margin-top:5px">3 goals completed · 7 remaining · On track for Foundations badge</div>
+          </div>
+        </div>
+        <!-- Day grid -->
+        <div style="font-size:10px;font-weight:600;color:var(--tl);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">Day tracker</div>
+        <div class="day-grid" id="day-grid"></div>
+        <div style="display:flex;gap:12px;font-size:10.5px;color:var(--tm)">
+          <div style="display:flex;align-items:center;gap:4px"><div style="width:10px;height:10px;border-radius:3px;background:var(--sage)"></div>Goal completed</div>
+          <div style="display:flex;align-items:center;gap:4px"><div style="width:10px;height:10px;border-radius:3px;background:var(--red)"></div>Today</div>
+          <div style="display:flex;align-items:center;gap:4px"><div style="width:10px;height:10px;border-radius:3px;background:var(--cd)"></div>Upcoming</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ct">Foundations Badge</div><div class="cs">Complete all 10 goals to earn your badge and unlock your recommended next path</div>
+        <div style="text-align:center;padding:20px 0">
+          <div style="font-size:48px;margin-bottom:10px">🏆</div>
+          <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--coral);margin-bottom:4px">UBS Foundations</div>
+          <div style="font-size:12px;color:var(--tm);margin-bottom:16px">Awarded at Day 100 upon completing all 10 goals</div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:200px;margin:0 auto 14px">
+            <div style="width:28px;height:28px;background:var(--sage);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:white">✓</div>
+            <div style="width:28px;height:28px;background:var(--sage);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:white">✓</div>
+            <div style="width:28px;height:28px;background:var(--sage);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:white">✓</div>
+            <div style="width:28px;height:28px;background:var(--cd);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--tl)">4</div>
+            <div style="width:28px;height:28px;background:var(--cd);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--tl)">5</div>
+            <div style="width:28px;height:28px;background:var(--cd);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--tl)">6</div>
+            <div style="width:28px;height:28px;background:var(--cd);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--tl)">7</div>
+            <div style="width:28px;height:28px;background:var(--cd);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--tl)">8</div>
+            <div style="width:28px;height:28px;background:var(--cd);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--tl)">9</div>
+            <div style="width:28px;height:28px;background:var(--cd);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--tl)">10</div>
+          </div>
+          <div style="font-size:11px;color:var(--tm)">3 of 10 goals complete</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Goals list -->
+    <div class="stit">Your 10 Goals</div>
+    <div id="goals-list">
+      <!-- dynamically rendered by JS -->
+    </div>
+  </div>
+
+  <!-- ═══ PROJECT MARKETPLACE ═══ -->
+  <div id="pg-marketplace" class="pg">
+    <div class="greet"><h2>Project Marketplace</h2><p>5 live opportunities matched to your skills. Two were posted this week.</p></div>
+    <div class="fbar">
+      <input class="srch" placeholder="Search projects...">
+      <button class="fp active" onclick="fP(this)">All</button>
+      <button class="fp" onclick="fP(this)">Best Match</button>
+      <button class="fp" onclick="fP(this)">Technology</button>
+      <button class="fp" onclick="fP(this)">Investment Bank</button>
+      <button class="fp" onclick="fP(this)">Risk</button>
+      <button class="fp" onclick="fP(this)">Wealth Management</button>
+    </div>
+    <div class="pgrid">
+      <div class="pcard" onclick="oM('project-m')">
+        <div class="pdiv" style="color:var(--steel)">Group Ops and Technology</div>
+        <div class="ptit">AI-Powered Trade Monitoring Prototype</div>
+        <div class="pdesc">Build a proof-of-concept ML pipeline to detect unusual trade patterns in real-time market data. Present findings to senior engineers at the end of the sprint.</div>
+        <div class="ptags"><span class="tag t-l">Python</span><span class="tag t-l">Machine Learning</span><span class="tag t-st">AWS</span></div>
+        <div class="pfoot"><div class="pmeta"><span class="pmi">6 weeks</span><span class="pmi">30% of your time</span></div><span class="mbdg mh">94% match</span></div>
+      </div>
+      <div class="pcard">
+        <div class="pdiv" style="color:var(--amber)">Investment Bank</div>
+        <div class="ptit">Client Dashboard API Redesign</div>
+        <div class="pdesc">Lead the migration of three legacy REST endpoints to GraphQL as part of the IB client portal overhaul. Work directly with front-office technology leads throughout.</div>
+        <div class="ptags"><span class="tag t-st">GraphQL</span><span class="tag t-st">API Design</span><span class="tag t-a">IB Context</span></div>
+        <div class="pfoot"><div class="pmeta"><span class="pmi">4 weeks</span><span class="pmi">25% of your time</span></div><span class="mbdg mh">88% match</span></div>
+      </div>
+      <div class="pcard">
+        <div class="pdiv" style="color:var(--red)">Risk Division</div>
+        <div class="ptit">Real-Time Risk Analytics Dashboard</div>
+        <div class="pdesc">Build a data pipeline surfacing live credit exposure metrics for risk officers. Strong domain learning for any engineer curious about how financial risk works in practice.</div>
+        <div class="ptags"><span class="tag t-st">Data Engineering</span><span class="tag t-a">Risk Domain</span><span class="tag t-n">SQL</span></div>
+        <div class="pfoot"><div class="pmeta"><span class="pmi">5 weeks</span><span class="pmi">20% of your time</span></div><span class="mbdg mm">75% match</span></div>
+      </div>
+      <div class="pcard">
+        <div class="pdiv" style="color:var(--sage)">Global Wealth Management</div>
+        <div class="ptit">Client Onboarding Automation</div>
+        <div class="pdesc">Automate KYC document processing for Singapore wealth clients using OCR and a language model. Own a production-ready microservice from start to finish.</div>
+        <div class="ptags"><span class="tag t-l">GenAI</span><span class="tag t-st">Microservices</span><span class="tag t-s">Client Impact</span></div>
+        <div class="pfoot"><div class="pmeta"><span class="pmi">6 weeks</span><span class="pmi">30% of your time</span></div><span class="mbdg mh">91% match</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SHADOW DAY ═══ -->
+  <div id="pg-shadow" class="pg">
+    <div class="greet"><h2>Shadow Day</h2><p>Book a half-day to sit with someone in a completely different role. No deliverable, no project — just observation and conversation. The AI recommends who to shadow based on your career curiosity.</p></div>
+
+    <div class="ins i-g"><div class="ins-i">★</div><div>This is a <strong>UBS CIP exclusive</strong>. DBS and JP Morgan have project marketplaces. Nobody has made informal role-shadowing this frictionless. One half-day can do more for your career direction than a month of courses.</div></div>
+
+    <!-- Booked -->
+    <div class="stit">My Upcoming Shadow</div>
+    <div class="shcard" style="border-left:3px solid var(--gold);margin-bottom:18px">
+      <div class="shav" style="background:var(--steel)">PM</div>
+      <div style="flex:1;min-width:0">
+        <div class="shname">Priya Mehta</div>
+        <div class="shrole">VP, Credit Risk Technology · Risk Division · Singapore</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px"><span class="tag t-g">Booked</span><span class="tag t-r">Risk Division</span><span class="tag t-st">Data Engineering</span></div>
+        <div class="shdesc">You will spend the morning with Priya's team — sitting in on a credit risk model review, observing how engineers and risk analysts work together, and having an open conversation about what the role actually involves day to day.</div>
+        <div class="shmeta"><span class="shmi">22 April 2026</span><span class="shmi">9:00 AM – 1:00 PM SGT</span><span class="shmi">Level 16, UBS Singapore</span></div>
+      </div>
+      <div class="shact">
+        <span class="tag t-g">Confirmed</span>
+        <button class="btn b-o" style="font-size:11px">Add to calendar</button>
+        <button class="btn b-gold" style="font-size:11px">Prepare questions</button>
+      </div>
+    </div>
+
+    <div class="stit">AI-Recommended Shadows</div>
+    <div class="ins i-l"><div class="ins-i">★</div><div>Based on your Career Forecast (Steady Path) and the fact that you have identified both Risk and Investment Banking as potential directions, the AI recommends these four shadows as your highest-value next observations.</div></div>
+
+    <div class="shcard" onclick="oM('shadow-m')">
+      <div class="shav" style="background:var(--amber)">DK</div>
+      <div style="flex:1;min-width:0">
+        <div class="shname">David Koh</div>
+        <div class="shrole">Executive Director, IB Technology · Investment Bank</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px"><span class="tag t-a">Investment Bank</span><span class="tag t-n">Leadership</span></div>
+        <div class="shdesc">Sit in on an IB Technology team sprint review and a client-facing technology discussion. Understand how IB engineers work differently from the Operations and Technology Office.</div>
+        <div class="shmeta"><span class="shmi">3 slots in May 2026</span><span class="shmi">Half day, 4 hours</span></div>
+      </div>
+      <div class="shact">
+        <span class="mbdg mh">Strong match</span>
+        <button class="btn b-gold" style="font-size:11px;white-space:nowrap">Book slot</button>
+      </div>
+    </div>
+
+    <div class="shcard">
+      <div class="shav" style="background:var(--sage)">MW</div>
+      <div style="flex:1;min-width:0">
+        <div class="shname">Michelle Wong</div>
+        <div class="shrole">Director, Wealth Management Technology</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px"><span class="tag t-a">Wealth Management</span><span class="tag t-t">GenAI applications</span></div>
+        <div class="shdesc">Observe how the wealth tech team is deploying GenAI tools for client advisory — the exact type of work you applied for in the Marketplace. Great preparation for the Onboarding Automation project.</div>
+        <div class="shmeta"><span class="shmi">2 slots in May 2026</span><span class="shmi">Half day, 4 hours</span></div>
+      </div>
+      <div class="shact">
+        <span class="mbdg mh">Strong match</span>
+        <button class="btn b-gold" style="font-size:11px;white-space:nowrap">Book slot</button>
+      </div>
+    </div>
+
+    <div class="shcard">
+      <div class="shav" style="background:var(--lav)">SR</div>
+      <div style="flex:1;min-width:0">
+        <div class="shname">Shreya Rajan</div>
+        <div class="shrole">VP, Machine Learning Engineering · Group Ops Technology</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px"><span class="tag t-l">Machine Learning</span><span class="tag t-l">MLOps</span></div>
+        <div class="shdesc">Spend a morning in an ML team sprint. See how production ML models are built, reviewed, and deployed at UBS — directly relevant to closing your Machine Learning skill gap.</div>
+        <div class="shmeta"><span class="shmi">1 slot remaining in April</span><span class="shmi">Half day, 4 hours</span></div>
+      </div>
+      <div class="shact">
+        <span class="mbdg" style="background:var(--ts);color:var(--teal);border:1px solid var(--tm2)">Top pick</span>
+        <button class="btn b-gold" style="font-size:11px;white-space:nowrap">Book slot</button>
+      </div>
+    </div>
+
+    <div class="shcard">
+      <div class="shav" style="background:var(--navy)">RK</div>
+      <div style="flex:1;min-width:0">
+        <div class="shname">Raj Kumar</div>
+        <div class="shrole">VP, Risk Technology · Risk Division</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px"><span class="tag t-r">Risk Domain</span><span class="tag t-st">Data Systems</span></div>
+        <div class="shdesc">Complement your upcoming Shadow Day with Priya Mehta. Raj's team focuses on real-time data infrastructure — a different angle on the same division, and directly relevant to the Risk Analytics project.</div>
+        <div class="shmeta"><span class="shmi">4 slots in May 2026</span><span class="shmi">Half day, 4 hours</span></div>
+      </div>
+      <div class="shact">
+        <span class="mbdg mm">Good match</span>
+        <button class="btn b-gold" style="font-size:11px;white-space:nowrap">Book slot</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MENTORSHIP ═══ -->
+  <div id="pg-mentorship" class="pg">
+    <div class="greet"><h2>Mentorship</h2><p>Your active mentor and five AI-matched recommendations based on your goals and skill gaps.</p></div>
+    <div class="g2" style="margin-bottom:14px">
+      <div class="card" style="border-top:3px solid var(--navy)">
+        <div style="display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--sage);background:var(--ss);border:1px solid var(--sm);padding:2px 8px;border-radius:20px;margin-bottom:12px">Active mentor</div>
+        <div style="display:flex;gap:11px;align-items:flex-start;margin-bottom:11px">
+          <div class="maval" style="background:var(--navy);width:46px;height:46px;font-size:15px;flex-shrink:0">LL</div>
+          <div><div style="font-family:'Playfair Display',serif;font-size:14.5px;font-weight:600;margin-bottom:2px">Li Lin Chia</div><div style="font-size:11px;color:var(--tm)">Associate Director, Engineering Junior Talent</div><div style="font-size:9px;color:var(--tl);margin-top:1px;font-weight:600;text-transform:uppercase;letter-spacing:.05em">Group Ops and Technology</div></div>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px"><span class="tag t-st">AI Strategy</span><span class="tag t-s">Leadership</span><span class="tag t-a">FinTech</span></div>
+        <div style="font-size:11.5px;color:var(--tb);line-height:1.6;margin-bottom:12px">Focus: engineering leadership track — connecting deep technical skills to stakeholder influence across UBS Singapore.</div>
+        <div style="display:flex;gap:7px"><button class="btn b-r" style="font-size:11px" onclick="oM('book-m')">Book next session</button><button class="btn b-o" style="font-size:11px" onclick="oM('lilin-m')">View profile</button></div>
+      </div>
+      <div class="card">
+        <div class="ct">Session Journey</div><div class="cs">Your milestones with Li Lin</div>
+        <div class="tl">
+          <div class="tli"><div class="tld dn">1</div><div class="tlc"><div class="tlt">Goals and Expectations</div><div class="tld2">Aligned on 6-month roadmap. ML and cross-division exposure as priorities.</div><div class="tldt">12 Feb 2026 · 45 min</div></div></div>
+          <div class="tli"><div class="tld dn">2</div><div class="tlc"><div class="tlt">Career Narrative</div><div class="tld2">Crafted your internal story and reviewed your profile for mobility applications.</div><div class="tldt">5 Mar 2026 · 45 min</div></div></div>
+          <div class="tli"><div class="tld nw">3</div><div class="tlc"><div class="tlt" style="color:var(--red)">Stakeholder Influence and Visibility</div><div class="tld2">How to build presence across UBS without a formal role change.</div><div class="tldt" style="color:var(--red);font-weight:600">Coming up — 14 Apr, 3:00 PM SGT</div></div></div>
+          <div class="tli"><div class="tld up">4</div><div class="tlc"><div class="tlt" style="color:var(--tl)">Mid-point Review</div><div class="tld2" style="color:var(--tl)">Assess progress and adjust if needed.</div><div class="tldt">Month 4</div></div></div>
+          <div class="tli"><div class="tld up">5</div><div class="tlc"><div class="tlt" style="color:var(--tl)">Senior SWE Readiness</div><div class="tld2" style="color:var(--tl)">Final review and mock panel preparation.</div><div class="tldt">Month 6</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ins i-st" style="margin-bottom:14px"><div class="ins-i">★</div><div>5 more mentors recommended based on your skill gaps and career forecast. You can hold up to two mentors at once.</div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div class="stit" style="margin-bottom:0">Recommended Mentors</div><div style="display:flex;gap:6px"><button class="fp active" onclick="fP(this)">All</button><button class="fp" onclick="fP(this)">ML and AI</button><button class="fp" onclick="fP(this)">Leadership</button><button class="fp" onclick="fP(this)">IB</button></div></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:13px">
+      <div class="mcard mc-n" onclick="oM('al-m')"><div class="mcstripe"></div><div class="mcbody"><div class="mchdr"><div class="maval">AH</div><div class="mcinfo"><div class="mcname">Al Hansen</div><div class="mctit">Director, Chief of Staff</div><div class="mcdiv">Group Ops and Technology</div></div><div class="mcscore">97%</div></div><div class="mcbio">15 years across infrastructure and technical leadership. Bridges engineering with business strategy.</div><div class="mctags"><span class="tag t-n">Leadership</span><span class="tag t-st">Infrastructure</span></div></div><div class="mcstats"><div class="mcs"><div class="mcsv">12</div><div class="mcsl">Mentees</div></div><div class="mcs"><div class="mcsv">4.9</div><div class="mcsl">Rating</div></div><div class="mcs"><div class="mcsv">6 mo</div><div class="mcsl">Programme</div></div></div><div class="mcfoot"><div class="avail"><div class="avdot g"></div>One spot open</div><button class="btn b-o" style="font-size:11px;padding:4px 9px">Request</button></div></div>
+      <div class="mcard mc-st" onclick="oM('shreya-m')"><div class="mcstripe"></div><div class="mcbody"><div class="mchdr"><div class="maval">SR</div><div class="mcinfo"><div class="mcname">Shreya Rajan</div><div class="mctit">VP, Machine Learning Engineering</div><div class="mcdiv">Group Ops and Technology</div></div><div class="mcscore">94%</div></div><div class="mcbio">Built UBS Singapore's first ML model deployment pipeline. Your most direct route to closing the ML gap.</div><div class="mctags"><span class="tag t-l">Machine Learning</span><span class="tag t-st">MLOps</span></div></div><div class="mcstats"><div class="mcs"><div class="mcsv">8</div><div class="mcsl">Mentees</div></div><div class="mcs"><div class="mcsv">4.8</div><div class="mcsl">Rating</div></div><div class="mcs"><div class="mcsv">6 mo</div><div class="mcsl">Programme</div></div></div><div class="mcfoot"><div class="avail"><div class="avdot g"></div>Two spots open</div><button class="btn b-o" style="font-size:11px;padding:4px 9px">Request</button></div></div>
+      <div class="mcard mc-a"><div class="mcstripe"></div><div class="mcbody"><div class="mchdr"><div class="maval">DK</div><div class="mcinfo"><div class="mcname">David Koh</div><div class="mctit">Executive Director, IB Technology</div><div class="mcdiv">Investment Bank</div></div><div class="mcscore">88%</div></div><div class="mcbio">20 years in global banking technology. Helps engineers understand the IB Technology career path.</div><div class="mctags"><span class="tag t-a">IB Domain</span><span class="tag t-s">Career Pivots</span></div></div><div class="mcstats"><div class="mcs"><div class="mcsv">18</div><div class="mcsl">Mentees</div></div><div class="mcs"><div class="mcsv">4.7</div><div class="mcsl">Rating</div></div><div class="mcs"><div class="mcsv">3 mo</div><div class="mcsl">Programme</div></div></div><div class="mcfoot"><div class="avail"><div class="avdot a"></div>Waitlist 3–4 wks</div><button class="btn b-amber" style="font-size:11px;padding:4px 9px">Waitlist</button></div></div>
+    </div>
+  </div>
+
+  <!-- ═══ REVERSE MENTORSHIP ═══ -->
+  <div id="pg-reverse" class="pg">
+    <div class="greet"><h2>Reverse Mentorship</h2><p>You teach senior leaders about AI tools and Gen Z perspectives. They give you face time, sponsorship, and a verified badge that no course can replicate.</p></div>
+    <div class="ins i-t"><div class="ins-i">★</div><div><strong>UBS CIP exclusive.</strong> No other bank in Singapore runs a structured, credited reverse mentorship programme. You are not just a learner here — you are a recognised expert in AI tools. That expertise has genuine value to leaders who need it.</div></div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="ct">How It Works</div><div class="cs">Three structured sessions. One AI Translator badge. One senior relationship built on genuine value exchange.</div>
+      <div class="g3" style="margin-bottom:0;margin-top:4px">
+        <div style="padding:12px 14px;background:var(--ts);border:1px solid var(--tm2);border-radius:var(--r)">
+          <div style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin-bottom:5px">Session 1 — 45 min</div>
+          <div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:var(--tx);margin-bottom:4px">AI Landscape Overview</div>
+          <div style="font-size:11px;color:var(--tb);line-height:1.55">Walk your senior through which AI tools exist, what they actually do, and which are most relevant to their division. Plain English, no jargon.</div>
+        </div>
+        <div style="padding:12px 14px;background:var(--ts);border:1px solid var(--tm2);border-radius:var(--r)">
+          <div style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin-bottom:5px">Session 2 — 45 min</div>
+          <div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:var(--tx);margin-bottom:4px">Applied to Their World</div>
+          <div style="font-size:11px;color:var(--tb);line-height:1.55">Show how AI applies to their specific role. Bring two or three concrete examples tailored to their daily work.</div>
+        </div>
+        <div style="padding:12px 14px;background:var(--ts);border:1px solid var(--tm2);border-radius:var(--r)">
+          <div style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin-bottom:5px">Session 3 — 60 min</div>
+          <div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:var(--tx);margin-bottom:4px">Hands-On Demo</div>
+          <div style="font-size:11px;color:var(--tb);line-height:1.55">Run a live demo. Let them try the tools themselves. End with three things they can start doing this week.</div>
+        </div>
+      </div>
+    </div>
+    <div class="g2" style="margin-bottom:14px">
+      <div>
+        <div class="stit">My Active Pairing</div>
+        <div class="rmcard" onclick="oM('rm-m')">
+          <div class="rmav" style="background:var(--navy)">SC</div>
+          <div style="flex:1;min-width:0">
+            <div class="rmname">Sarah Chen</div>
+            <div class="rmrole">Managing Director, Wealth Management · Singapore</div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px"><span class="tag t-t">Active · Session 1 done</span><span class="tag t-n">Wealth Management</span></div>
+            <div class="rmtopic">Sarah wants to understand how AI tools could change how her team manages client relationships and handles advisory workflows.</div>
+            <div style="font-size:10.5px;color:var(--tm)">1 of 3 sessions done · Next: Session 2 — 18 Apr 2026</div>
+          </div>
+          <div class="rmact">
+            <button class="btn b-teal" style="font-size:11px;white-space:nowrap" onclick="event.stopPropagation();oM('prep-m')">Prepare session 2</button>
+            <button class="btn b-o" style="font-size:11px">View notes</button>
+          </div>
+        </div>
+        <div class="stit" style="margin-top:16px">AI Translator Badge Progress</div>
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:13px;padding-bottom:13px;border-bottom:1px solid var(--brl)">
+            <div style="text-align:center;min-width:52px"><div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--teal)">1</div><div style="font-size:9px;color:var(--tl);text-transform:uppercase;letter-spacing:.07em">Sessions done</div></div>
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--tl);margin-bottom:3px"><span>Progress to badge</span><span>33%</span></div>
+              <div class="trk" style="height:6px"><div class="fill f-t" style="width:33%"></div></div>
+              <div style="font-size:10.5px;color:var(--tm);margin-top:3px">Complete 3 sessions to earn the full badge</div>
+            </div>
+          </div>
+          <div class="g3" style="margin-bottom:0">
+            <div style="background:var(--ts);border:1px solid var(--tm2);border-radius:var(--r);padding:12px;text-align:center"><div style="font-size:22px;margin-bottom:5px">🎤</div><div style="font-size:11px;font-weight:600;color:var(--teal)">AI Landscape</div><div style="font-size:10px;color:var(--tm)">Session 1 verified</div></div>
+            <div style="background:var(--cd);border:1px solid var(--br);border-radius:var(--r);padding:12px;text-align:center;opacity:.5"><div style="font-size:22px;margin-bottom:5px">🔗</div><div style="font-size:11px;font-weight:600;color:var(--tx)">Applied AI</div><div style="font-size:10px;color:var(--tm)">Session 2 pending</div></div>
+            <div style="background:var(--cd);border:1px solid var(--br);border-radius:var(--r);padding:12px;text-align:center;opacity:.5"><div style="font-size:22px;margin-bottom:5px">🏆</div><div style="font-size:11px;font-weight:600;color:var(--tx)">AI Translator</div><div style="font-size:10px;color:var(--tm)">3 sessions needed</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="stit">Available Senior Leaders</div>
+        <div class="ins i-l" style="margin-bottom:12px"><div class="ins-i">★</div><div>Matched to you based on your engineering background — your skills are most relevant to their AI curiosity.</div></div>
+        <div class="rmcard" style="margin-bottom:9px"><div class="rmav" style="background:var(--steel)">RK</div><div style="flex:1;min-width:0"><div class="rmname">Raj Kumar</div><div class="rmrole">VP, Risk Technology</div><div style="margin-bottom:6px"><span class="tag t-r">Risk Division</span></div><div class="rmtopic" style="font-size:11px">Interested in AI for automating risk monitoring and anomaly detection in trade data.</div></div><div class="rmact"><button class="btn b-teal" style="font-size:11px">Request</button></div></div>
+        <div class="rmcard" style="margin-bottom:9px"><div class="rmav" style="background:var(--amber)">PT</div><div style="flex:1;min-width:0"><div class="rmname">Patricia Tan</div><div class="rmrole">Director, Group Compliance</div><div style="margin-bottom:6px"><span class="tag t-n">Compliance</span></div><div class="rmtopic" style="font-size:11px">Wants to understand how GenAI could support regulatory reporting and document review.</div></div><div class="rmact"><button class="btn b-teal" style="font-size:11px">Request</button></div></div>
+        <div class="rmcard"><div class="rmav" style="background:var(--sage)">MW</div><div style="flex:1;min-width:0"><div class="rmname">Marcus Wong</div><div class="rmrole">Exec Director, IB Operations</div><div style="margin-bottom:6px"><span class="tag t-a">Investment Bank</span></div><div class="rmtopic" style="font-size:11px">Curious about AI-assisted deal structuring and what junior engineers see as most useful.</div></div><div class="rmact"><button class="btn b-teal" style="font-size:11px">Request</button></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CAREER COACH ═══ -->
+  <div id="pg-coach" class="pg">
+    <div class="coach-wrap">
+      <div class="chat-p">
+        <div class="chat-hd"><div class="cav">AI</div><div><div style="font-size:13px;font-weight:600;color:var(--tx)">UBS Career Coach</div><div style="font-size:10.5px;color:var(--tm)">Contextualised to your UBS profile and Singapore role taxonomy</div></div><div style="margin-left:auto;font-size:10.5px;color:var(--tl)">Private to you</div></div>
+        <div class="chat-msgs" id="chat-msgs">
+          <div class="msg ai"><div class="mav">AI</div><div><div class="mb">Hello Alex. I have full context of your Skill Graph, Career Forecast, 100-Day Challenge progress, and UBS Singapore's role structures. What would you like to work through today?</div><div class="mchips"><button class="mch" onclick="sQ('What do I need for Senior SWE?')">What do I need for Senior SWE?</button><button class="mch" onclick="sQ('Which forecast route suits me?')">Which forecast route suits me?</button><button class="mch" onclick="sQ('How does Reverse Mentorship help my career?')">How does Reverse Mentorship help?</button></div></div></div>
+          <div class="msg u"><div class="mav">AS</div><div class="mb">What do I need for Senior SWE at UBS Singapore?</div></div>
+          <div class="msg ai"><div class="mav">AI</div><div><div class="mb">Three gaps to close, based on UBS Singapore's current Senior SWE specification.<br><br>First, Machine Learning at 42% — needs to reach 75%. Most critical, and the AI Trade Monitoring project in the Marketplace is the fastest path.<br><br>Second, Advanced System Design at 60% — needs 80%. The ARB shadow programme in May would get you there.<br><br>Third, Risk Domain Knowledge at 58% — needs 70%. Your upcoming Shadow Day with Priya Mehta is already contributing.<br><br>Your Reverse Mentorship sessions and 100-Day Challenge are both earning leadership credit simultaneously — which most people at your stage are not doing. The Steady Path forecast says 20 months. I think you are tracking closer to 16.</div><div class="mchips"><button class="mch" onclick="sQ('Build me a plan combining all the CIP features')">Build me a plan using all CIP features</button><button class="mch" onclick="sQ('What should I do this week?')">What should I do this week?</button></div></div></div>
+        </div>
+        <div class="cinp-row"><textarea class="cinp" id="cinp" rows="1" placeholder="Ask anything about your career at UBS..." onkeydown="hKey(event)"></textarea><button class="sbtn" onclick="sM()"><svg width="12" height="12" viewBox="0 0 16 16" fill="white"><path d="M1 1l14 7-14 7V9.5l10-1.5-10-1.5z"/></svg></button></div>
+      </div>
+      <div class="coach-side">
+        <div class="qq"><div class="qqt">Common questions</div>
+          <div class="qqi" onclick="sQ('Which forecast route suits me?')">Which forecast route suits me?</div>
+          <div class="qqi" onclick="sQ('How does Reverse Mentorship help my career?')">How does Reverse Mentorship help my career?</div>
+          <div class="qqi" onclick="sQ('What should I do this week?')">What should I do this week?</div>
+          <div class="qqi" onclick="sQ('How does Shadow Day connect to my forecast?')">How does Shadow Day connect to my forecast?</div>
+          <div class="qqi" onclick="sQ('What is the 100-Day Challenge for?')">What is the 100-Day Challenge for?</div>
+        </div>
+        <div class="card"><div class="ct" style="margin-bottom:11px">Previous sessions</div>
+          <div class="ai"><div class="ad" style="background:var(--teal)"></div><div><div class="at"><strong>100-Day plan reviewed</strong></div><div class="ati">Today</div></div></div>
+          <div class="ai"><div class="ad" style="background:var(--coral)"></div><div><div class="at"><strong>Reverse Mentor session 2 prep</strong></div><div class="ati">2 days ago</div></div></div>
+          <div class="ai"><div class="ad" style="background:var(--gold)"></div><div><div class="at"><strong>Career Forecast walkthrough</strong></div><div class="ati">1 week ago</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ NOTIFICATIONS ═══ -->
+  <div id="pg-notifs" class="pg">
+    <div class="greet"><h2>Notifications</h2><p>6 unread updates — three need your attention.</p></div>
+    <div class="notif unread"><div class="nico" style="background:var(--ts)">🔄</div><div class="nbody"><div class="ntit">Reverse Mentor session 2 confirmed — Sarah Chen</div><div class="ndesc">Session 2 is booked for 18 April at 2:00 PM SGT. The AI has prepared a suggested session plan based on Sarah's interests. Open Reverse Mentorship to review it.</div><div style="margin-top:9px;display:flex;gap:7px"><button class="btn b-teal" style="font-size:11px;padding:4px 10px" onclick="go('reverse')">Prepare session</button></div><div class="ntime">1 hour ago</div></div></div>
+    <div class="notif unread"><div class="nico" style="background:var(--gs)">☀️</div><div class="nbody"><div class="ntit">Shadow Day confirmed — Priya Mehta, Risk Division</div><div class="ndesc">Your half-day shadow with Priya Mehta is confirmed for 22 April, 9:00 AM – 1:00 PM SGT. This will earn you Risk Domain credit on your Skill Graph and contribute to the Exploratory forecast route.</div><div style="margin-top:9px;display:flex;gap:7px"><button class="btn b-gold" style="font-size:11px;padding:4px 10px" onclick="go('shadow')">Prepare questions</button></div><div class="ntime">3 hours ago</div></div></div>
+    <div class="notif unread"><div class="nico" style="background:var(--cs)">🎯</div><div class="ntit">100-Day Challenge — Goal 3 completed</div><div class="nbody"><div class="ndesc">You attended a cross-team stand-up in the Risk Division today. Goal 3 is marked complete. Goal 4 is now unlocked: introduce yourself to one engineer in a division you have not worked with before.</div><div class="ntime">Today</div></div></div>
+    <div class="notif unread"><div class="nico" style="background:var(--ss)">🎯</div><div class="nbody"><div class="ntit">New project match — 94% — AI Trade Monitoring</div><div class="ndesc">A project just posted in Group Ops Technology matches your skills at 94%. This is the highest match we have seen for your profile and directly addresses your ML skill gap.</div><div style="margin-top:9px"><button class="btn b-sage" style="font-size:11px;padding:4px 10px" onclick="oM('project-m')">See the project</button></div><div class="ntime">Yesterday</div></div></div>
+    <div class="notif unread"><div class="nico" style="background:var(--gs)">📈</div><div class="nbody"><div class="ntit">Career Forecast updated — Fast Track now 14 months</div><div class="ndesc">Based on your Shadow Day booking and the 100-Day Challenge progress, your Fast Track forecast has shifted from 16 months to 14 months. You are ahead of all three baseline scenarios.</div><div class="ntime">2 days ago</div></div></div>
+    <div class="notif unread"><div class="nico" style="background:var(--as)">⭐</div><div class="nbody"><div class="ntit">Manager endorsement received</div><div class="ndesc">Wei L. endorsed your Problem Solving and Team Collaboration skills after the Q1 Sprint Review. Both are now verified on your Skill Graph.</div><div class="ntime">3 days ago</div></div></div>
+  </div>
+
+  <!-- ═══ TEAM VIEW ═══ -->
+  <div id="pg-leader" class="pg">
+    <div class="greet"><h2>Team View</h2><p>Aggregated picture of your team's skills, learning activity, and wellbeing signals.</p></div>
+    <div style="padding:12px 14px;background:var(--as);border:1px solid var(--am);border-radius:var(--r);font-size:12px;color:var(--tb);line-height:1.6;margin-bottom:18px;display:flex;gap:10px;align-items:flex-start">
+      <div style="width:17px;height:17px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:9px;font-weight:700;color:white">!</div>
+      <div>Two members — <strong>Jamie T.</strong> and <strong>Priya N.</strong> — show early disengagement signals. Consider career conversations this fortnight. Neither has engaged with the 100-Day Challenge or Shadow Day feature. Suggested talking points are prepared below.</div>
+    </div>
+    <div class="stats">
+      <div class="sc s"><div class="sl">Team Skill Coverage</div><div class="sv">73%</div><div class="sn">Up <strong>5%</strong> this quarter</div></div>
+      <div class="sc a"><div class="sl">Avg Learning Hours</div><div class="sv">6.2</div><div class="sn">Per person per month</div></div>
+      <div class="sc t"><div class="sl">Reverse Mentor Sessions</div><div class="sv">4</div><div class="sn">Across <strong>3</strong> team members</div></div>
+      <div class="sc r"><div class="sl">At-risk Members</div><div class="sv">2</div><div class="sn">Disengagement signals</div></div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="ct">Team Skill Map</div><div class="cs">Averaged across 7 members — individual data stays private</div>
+        <div class="skrow"><div class="skh"><span class="skn">Python and Backend</span><span class="skp">84%</span></div><div class="trk"><div class="fill f-s" style="width:84%"></div></div></div>
+        <div class="skrow"><div class="skh"><span class="skn">Cloud Infrastructure</span><span class="skp">62%</span></div><div class="trk"><div class="fill f-st" style="width:62%"></div></div></div>
+        <div class="skrow"><div class="skh"><span class="skn">Machine Learning</span><span class="skp">38%</span></div><div class="trk"><div class="fill f-a" style="width:38%"></div></div></div>
+        <div class="skrow"><div class="skh"><span class="skn">AI Facilitation (via Reverse Mentor)</span><span class="skp">18%</span></div><div class="trk"><div class="fill f-t" style="width:18%"></div></div></div>
+        <div class="skrow"><div class="skh"><span class="skn">Financial Domain Knowledge</span><span class="skp">48%</span></div><div class="trk"><div class="fill f-r" style="width:48%"></div></div></div>
+      </div>
+      <div class="card">
+        <div class="ct">Team Members</div><div class="cs">Individual views visible to HR only</div>
+        <div class="lmr"><div class="lmav" style="background:var(--ns);color:var(--navy)">AS</div><div class="lmi"><div class="lmn">Alex Soh</div><div class="lmr2">SWE II · 2 yrs · Day 23 of challenge · Shadow booked</div></div><span class="rtag rl">On track</span></div>
+        <div class="lmr"><div class="lmav" style="background:var(--rs);color:var(--red)">JT</div><div class="lmi"><div class="lmn">Jamie Tan</div><div class="lmr2">SWE I · 1.2 yrs · No challenge activity</div></div><span class="rtag rh">Needs attention</span></div>
+        <div class="lmr"><div class="lmav" style="background:var(--as);color:var(--amber)">PN</div><div class="lmi"><div class="lmn">Priya Nair</div><div class="lmr2">Data Analyst · 1.8 yrs · No shadow bookings</div></div><span class="rtag rm2">Check in</span></div>
+        <div class="lmr"><div class="lmav" style="background:var(--ls);color:var(--lav)">RL</div><div class="lmi"><div class="lmn">Ryan Lim</div><div class="lmr2">SWE II · 2.5 yrs · AI Translator earned</div></div><span class="rtag rl">On track</span></div>
+        <div class="lmr"><div class="lmav" style="background:var(--ss);color:var(--sage)">MC</div><div class="lmi"><div class="lmn">Maya Chan</div><div class="lmn2">SWE I · 0.8 yrs · Day 10 of challenge</div></div><span class="rtag rl">On track</span></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ═══ MODALS ═══ -->
+<div class="ov" id="project-m"><div class="modal"><div class="mc2" onclick="cM('project-m')">✕</div><div class="meye">Group Ops and Technology · Singapore</div><div class="mtit">AI-Powered Trade Monitoring Prototype</div><div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px"><span class="tag t-l">Python</span><span class="tag t-l">Machine Learning</span><span class="tag t-st">AWS</span><span class="mbdg mh" style="margin-left:4px">94% match</span></div><div class="igrid"><div class="ic"><div class="icl">Duration</div><div class="icv">6 weeks</div></div><div class="ic"><div class="icl">Time commitment</div><div class="icv">~12 hours per week</div></div><div class="ic"><div class="icl">Posted by</div><div class="icv">Rahul S., Lead Engineer</div></div><div class="ic"><div class="icl">Spots left</div><div class="icv">2 of 3 open</div></div></div><div class="mdiv"></div><div style="font-size:13px;color:var(--tb);line-height:1.7;margin-bottom:13px">Build a proof-of-concept ML pipeline to detect unusual trade patterns. Present findings to senior engineers. Write a technical summary for CISO review.</div><div style="padding:10px 12px;background:var(--ss);border:1px solid var(--sm);border-radius:var(--rs2);font-size:12px;color:var(--tb);line-height:1.6;margin-bottom:16px">This project closes your most critical gap — Machine Learning — moving you from 42% to ~75%. Your Career Coach and Career Forecast both flag this as the single highest-leverage action available right now.</div><div style="display:flex;gap:8px"><button class="btn b-r" style="flex:1;justify-content:center" onclick="cM('project-m')">Apply for this project</button><button class="btn b-o" onclick="cM('project-m')">Save for later</button></div></div></div>
+
+<div class="ov" id="book-m"><div class="modal" style="max-width:400px"><div class="mc2" onclick="cM('book-m')">✕</div><div class="meye">Mentorship</div><div class="mtit">Book a Session</div><div style="font-size:13px;color:var(--tm);margin-bottom:16px">All slots shown in Singapore time (SGT, UTC+8).</div><div class="slotgrid"><div class="slot" onclick="pSlot(this)"><div class="sd">Monday 14 April</div><div class="st">3:00 PM – 3:45 PM</div></div><div class="slot" onclick="pSlot(this)"><div class="sd">Wednesday 16 April</div><div class="st">10:00 AM – 10:45 AM</div></div><div class="slot" onclick="pSlot(this)"><div class="sd">Friday 18 April</div><div class="st">2:00 PM – 2:45 PM</div></div><div class="slot" onclick="pSlot(this)"><div class="sd">Tuesday 22 April</div><div class="st">11:00 AM – 11:45 AM</div></div></div><textarea style="width:100%;background:var(--cream);border:1.5px solid var(--br);border-radius:var(--rs2);padding:9px 11px;font-size:12px;color:var(--tx);font-family:'Mulish',sans-serif;resize:none;outline:none;margin-bottom:14px;line-height:1.5" rows="2" placeholder="Topic (optional): e.g. preparing for the ARB shadow programme..."></textarea><button class="btn b-r" style="width:100%;justify-content:center" onclick="cM('book-m')">Confirm booking</button></div></div>
+
+<div class="ov" id="shadow-m"><div class="modal"><div class="mc2" onclick="cM('shadow-m')">✕</div><div class="meye">Shadow Day · Investment Bank</div><div class="mtit">David Koh — Exec Director, IB Technology</div><div style="display:flex;gap:7px;margin-bottom:14px"><span class="tag t-a">Investment Bank</span><span class="mbdg mh">Strong match</span></div><div class="igrid"><div class="ic"><div class="icl">Duration</div><div class="icv">Half day, 4 hours</div></div><div class="ic"><div class="icl">Format</div><div class="icv">In-person, Level 16</div></div><div class="ic"><div class="icl">Slots available</div><div class="icv">3 in May 2026</div></div><div class="ic"><div class="icl">Skill credit</div><div class="icv">IB Domain Knowledge +</div></div></div><div class="mdiv"></div><div style="font-size:13px;color:var(--tb);line-height:1.7;margin-bottom:14px">You will sit in on a sprint review and a client-facing technology discussion with David's IB Technology team. The morning is observation and open conversation — no deliverable, no formal assessment.</div><div style="padding:10px 12px;background:var(--ss);border:1px solid var(--sm);border-radius:var(--rs2);font-size:12px;color:var(--tb);line-height:1.6;margin-bottom:16px">Based on your Career Forecast, if you are considering the Exploratory path toward VP Engineering, shadowing David is the most informative single action you can take this quarter.</div><div class="slotgrid"><div class="slot" onclick="pSlot(this)"><div class="sd">Thursday 8 May</div><div class="st">9:00 AM – 1:00 PM</div></div><div class="slot" onclick="pSlot(this)"><div class="sd">Tuesday 13 May</div><div class="st">9:00 AM – 1:00 PM</div></div><div class="slot" onclick="pSlot(this)"><div class="sd">Wednesday 21 May</div><div class="st">9:00 AM – 1:00 PM</div></div></div><button class="btn b-r" style="width:100%;justify-content:center" onclick="cM('shadow-m')">Book this Shadow Day</button></div></div>
+
+<div class="ov" id="forecast-m"><div class="modal" style="max-width:440px"><div class="mc2" onclick="cM('forecast-m')">✕</div><div class="meye">Career Forecast</div><div class="mtit">Build Your Personalised Plan</div><div style="font-size:13px;color:var(--tm);margin-bottom:16px;line-height:1.6">Your Career Coach will take the route you selected and build a week-by-week plan that integrates your courses, projects, Shadow Days, Reverse Mentorship sessions, and mentor meetings into one timeline.</div><button class="btn b-r" style="width:100%;justify-content:center" onclick="cM('forecast-m');go('coach')">Open Career Coach to build this plan</button></div></div>
+
+<div class="ov" id="rm-m"><div class="modal"><div class="mc2" onclick="cM('rm-m')">✕</div><div class="meye">Reverse Mentorship · Active Pairing</div><div class="mtit">Sarah Chen — MD, Wealth Management</div><div style="display:flex;gap:7px;margin-bottom:14px"><span class="tag t-t">Session 1 done</span><span class="tag t-n">Wealth Management</span></div><div class="igrid"><div class="ic"><div class="icl">Sessions done</div><div class="icv">1 of 3</div></div><div class="ic"><div class="icl">Next session</div><div class="icv" style="color:var(--teal)">18 Apr, 2:00 PM SGT</div></div><div class="ic"><div class="icl">Format</div><div class="icv">In-person, Level 16</div></div><div class="ic"><div class="icl">Badge progress</div><div class="icv">33% — 2 sessions left</div></div></div><div class="mdiv"></div><div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:var(--tx);margin-bottom:7px">Session 1 recap</div><div style="font-size:12.5px;color:var(--tb);line-height:1.7;margin-bottom:14px">You delivered the AI Landscape Overview. Sarah found LLMs for client notes and prompt engineering most valuable. She has already shared your framing with two colleagues and asked for a recommendation on tools her team can try immediately.</div><div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:var(--tx);margin-bottom:7px">Session 2 — Applied to Wealth Management</div><div style="font-size:12.5px;color:var(--tb);line-height:1.7;margin-bottom:16px">Focus: AI for client meeting summaries, suitability report drafting, and a live demo of a summarisation tool. The AI has prepared a full session plan you can review in the Prepare Session 2 view.</div><div style="display:flex;gap:8px"><button class="btn b-teal" style="flex:1;justify-content:center" onclick="cM('rm-m');oM('prep-m')">Prepare session 2</button><button class="btn b-o" onclick="cM('rm-m')">View session history</button></div></div></div>
+
+<div class="ov" id="prep-m"><div class="modal" style="max-width:440px"><div class="mc2" onclick="cM('prep-m')">✕</div><div class="meye">Reverse Mentorship · Session 2 Prep</div><div class="mtit">AI Applied to Wealth Management</div><div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px"><div class="why"><strong>Open (5 min)</strong> — Recap session 1 in one sentence. Ask what she tried or noticed since last time.</div><div class="why"><strong>Core content (25 min)</strong> — Show AI tools handling two specific wealth management tasks: summarising a client meeting transcript, and drafting a first-pass suitability note.</div><div class="why"><strong>Live demo (20 min)</strong> — Let her try the summarisation tool herself on a sample document. Walk through the output together and discuss what needs human judgment.</div><div class="why"><strong>Close (10 min)</strong> — Three things she can try this week. Set context for Session 3 (hands-on demo with her full team).</div></div><button class="btn b-r" style="width:100%;justify-content:center" onclick="cM('prep-m')">Save this plan</button></div></div>
+
+<div class="ov" id="lilin-m"><div class="modal"><div class="mc2" onclick="cM('lilin-m')">✕</div><div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:16px"><div class="maval" style="background:var(--navy);width:54px;height:54px;font-size:18px;flex-shrink:0">LL</div><div><div class="meye" style="margin-bottom:2px">Active Mentor · Group Ops and Technology</div><div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin-bottom:2px">Li Lin Chia</div><div style="font-size:13px;color:var(--tm)">Associate Director, Engineering Junior Talent</div></div></div><div class="mdiv"></div><div style="font-size:13px;color:var(--tb);line-height:1.7;margin-bottom:16px">Li Lin leads all junior talent initiatives for UBS Singapore's Technology division. She started in technology consulting — big data, system testing, project management — before moving into developing the next generation of UBS engineers.</div><div style="display:flex;gap:8px"><button class="btn b-r" style="flex:1;justify-content:center" onclick="cM('lilin-m');oM('book-m')">Book next session</button><button class="btn b-o" onclick="cM('lilin-m')">Send a message</button></div></div></div>
+
+<div class="ov" id="al-m"><div class="modal"><div class="mc2" onclick="cM('al-m')">✕</div><div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:16px"><div class="maval" style="background:var(--navy);width:54px;height:54px;font-size:18px;flex-shrink:0">AH</div><div><div class="meye" style="margin-bottom:2px">Group Ops and Technology · 97% match</div><div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin-bottom:2px">Al Hansen</div><div style="font-size:13px;color:var(--tm)">Director, Chief of Staff · 15 years at UBS</div></div></div><div class="mdiv"></div><div style="font-size:13px;color:var(--tb);line-height:1.7;margin-bottom:14px">Al brings 15 years of broad technical experience across infrastructure, governance, and data analytics. Now in a Chief of Staff role, he connects engineering expertise to business strategy — precisely the transition many engineers here want to make.</div><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--tl);margin-bottom:8px">Why this match makes sense for you</div><div class="why">Your goal of Lead Engineer mirrors the leadership transition Al made. He can show how to build influence without formal authority.</div><div class="why">Your Python and backend background overlaps directly with his technical roots — substantive conversations from session one.</div><div class="why">Al's network spans all UBS Singapore divisions — useful for the cross-divisional visibility your Career Forecast flagged as a priority on the Exploratory path.</div><div class="igrid" style="margin-top:14px"><div class="ic"><div class="icl">Sessions</div><div class="icv">Monthly, 45 min</div></div><div class="ic"><div class="icl">Availability</div><div class="icv" style="color:var(--sage);font-weight:600">One spot open</div></div></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn b-r" style="flex:1;justify-content:center" onclick="cM('al-m')">Request Al as mentor</button><button class="btn b-o" onclick="cM('al-m')">Save for later</button></div></div></div>
+
+<div class="ov" id="shreya-m"><div class="modal"><div class="mc2" onclick="cM('shreya-m')">✕</div><div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:16px"><div class="maval" style="background:var(--steel);width:54px;height:54px;font-size:18px;flex-shrink:0">SR</div><div><div class="meye" style="margin-bottom:2px">Group Ops and Technology · 94% match</div><div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin-bottom:2px">Shreya Rajan</div><div style="font-size:13px;color:var(--tm)">VP, Machine Learning Engineering</div></div></div><div class="mdiv"></div><div style="font-size:13px;color:var(--tb);line-height:1.7;margin-bottom:14px">Shreya built UBS Singapore's first internal ML model deployment pipeline. She is the most direct route to closing your Machine Learning gap and has supported three engineers in getting onto the AI Trade Monitoring project.</div><div class="why">Your ML gap at 42% is your most critical Senior SWE blocker. Shreya gives you direct guidance and connects you to live ML projects inside UBS.</div><div class="why">Your Python proficiency at 92% means there is no ramp-up — substantive ML work from the first session.</div><div class="igrid" style="margin-top:14px"><div class="ic"><div class="icl">Sessions</div><div class="icv">Fortnightly, 30 min</div></div><div class="ic"><div class="icl">Availability</div><div class="icv" style="color:var(--sage);font-weight:600">Two spots open</div></div></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn b-r" style="flex:1;justify-content:center" onclick="cM('shreya-m')">Request Shreya as mentor</button><button class="btn b-o" onclick="cM('shreya-m')">Save for later</button></div></div></div>
+
+<div class="ov" id="nominate-m"><div class="modal" style="max-width:380px"><div class="mc2" onclick="cM('nominate-m')">✕</div><div class="meye">Project Marketplace</div><div class="mtit">Apply for a Project</div><div style="font-size:13px;color:var(--tm);margin-bottom:16px;line-height:1.6">Head to the Project Marketplace to browse and apply for opportunities that match your skills. The AI highlights the best fits based on your Skill Graph and Career Forecast.</div><button class="btn b-r" style="width:100%;justify-content:center" onclick="cM('nominate-m');go('marketplace')">Go to Marketplace</button></div></div>
+
+<script>
+// ── Navigation ──
+const titles={home:'Dashboard Overview',skills:'Skill Graph',forecast:'Career Forecast',challenge:'100-Day Challenge',marketplace:'Project Marketplace',shadow:'Shadow Day',mentorship:'Mentorship',reverse:'Reverse Mentorship',coach:'Career Coach',notifs:'Notifications',leader:'Team View'};
+const navOrder=['home','skills','forecast','challenge','marketplace','shadow','mentorship','reverse','coach','notifs','leader'];
+function go(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  const pg=document.getElementById('pg-'+id);if(pg)pg.classList.add('active');
+  document.getElementById('pt').textContent=titles[id]||id;
+  const idx=navOrder.indexOf(id);
+  const items=document.querySelectorAll('.ni');
+  if(idx>=0&&items[idx])items[idx].classList.add('active');
+}
+function fP(el){const b=el.closest('.fbar');b.querySelectorAll('.fp').forEach(p=>p.classList.remove('active'));el.classList.add('active')}
+function oM(id){document.getElementById(id).classList.add('open')}
+function cM(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.ov').forEach(o=>{o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')})});
+function pSlot(el){document.querySelectorAll('.slot').forEach(s=>s.classList.remove('sel'));el.classList.add('sel')}
+
+// ── Career Forecast destination picker ──
+function setDest(n){
+  document.querySelectorAll('[id^="dest-"]').forEach(d=>d.classList.remove('active-sc'));
+  document.getElementById('dest-'+n).classList.add('active-sc');
+  const data={
+    1:{name:'Senior Software Engineer',fast:'14 months',steady:'20 months',exp:'28 months'},
+    2:{name:'Lead ML Engineer',fast:'22 months',steady:'32 months',exp:'42 months'},
+    3:{name:'VP Engineering, IB Tech',fast:'48 months',steady:'60 months',exp:'72 months'},
+    4:{name:'Engineering Director',fast:'72 months',steady:'84 months',exp:'96 months'}
+  };
+  const d=data[n];
+  document.getElementById('ft-name').textContent=d.name;
+  document.getElementById('forecast-target-label').innerHTML='Three routes to <span id="ft-name">'+d.name+'</span>';
+  document.getElementById('ft-fast').textContent=d.fast;
+  document.getElementById('ft-steady').textContent=d.steady;
+  document.getElementById('ft-exp').textContent=d.exp;
+}
+
+// ── 100-Day Challenge day grid ──
+const goals=[
+  {id:1,done:true,title:'Complete your profile on the CIP',desc:'Upload your CV, verify your skills, and set your first career goal.',day:1},
+  {id:2,done:true,title:'Introduce yourself to your team lead',desc:"Have a 15-minute conversation with Wei L. about your first 100 days. Share what you are hoping to learn.",day:5},
+  {id:3,done:true,title:'Attend a cross-team stand-up',desc:'Sit in on a stand-up or planning meeting in a division outside your own. Just observe.',day:10},
+  {id:4,done:false,title:'Introduce yourself to one engineer in a different division',desc:'Send a short message or stop by in person. No agenda — just say hello and mention you are in the 100-Day Challenge.',day:20},
+  {id:5,done:false,title:'Complete one module of an AI-related course',desc:'Any course in the Learning Hub will count. Even one module is enough to get a feel for the content.',day:30},
+  {id:6,done:false,title:'Book a Shadow Day',desc:'Head to the Shadow Day page and book your first half-day observation with someone in a role that interests you.',day:40},
+  {id:7,done:false,title:'Apply for one project in the Marketplace',desc:'Browse the Project Marketplace and submit an expression of interest for any project that matches your skills.',day:55},
+  {id:8,done:false,title:'Have a career conversation with Li Lin or a mentor',desc:'Discuss your goals and what you have learned so far. Come with at least one specific question.',day:65},
+  {id:9,done:false,title:'Present something to a small group',desc:"A demo, a summary of what you've learned, a project update — anything that involves speaking to at least 3 people.",day:80},
+  {id:10,done:false,title:'Write your 100-day reflection',desc:'A short note — 200 words — about what surprised you, what you learned, and where you want to go next. Shared with your mentor.',day:100}
+];
+
+function buildDayGrid(){
+  const g=document.getElementById('day-grid');
+  if(!g)return;
+  g.innerHTML='';
+  for(let i=1;i<=100;i++){
+    const d=document.createElement('div');
+    d.className='day-cell';
+    const goal=goals.find(g=>g.day===i);
+    if(i<23||(goal&&goal.done)){d.classList.add('done');d.textContent=goal?'★':'';}
+    else if(i===23){d.classList.add('active-d');d.textContent='23';}
+    else{d.classList.add('future-d');}
+    if(i%10===0)d.textContent=i;
+    g.appendChild(d);
+  }
+}
+
+function buildGoals(){
+  const gl=document.getElementById('goals-list');
+  if(!gl)return;
+  gl.innerHTML='';
+  goals.forEach(g=>{
+    const div=document.createElement('div');
+    div.className='challenge-card';
+    div.innerHTML=`
+      <div class="ch-num" style="background:${g.done?'var(--sage)':g.id===4?'var(--coral)':'var(--cd)'};color:${g.done||g.id===4?'white':'var(--tl)'}">
+        ${g.done?'✓':g.id}
+      </div>
+      <div class="ch-body">
+        <div class="ch-title" style="color:${g.id===4?'var(--coral)':g.done?'var(--sage)':'var(--tx)'}">${g.id===4?'Next up: ':g.done?'Done: ':''}${g.title}</div>
+        <div class="ch-desc">${g.desc}</div>
+        <div style="font-size:10px;color:var(--tl);margin-top:4px">Target: Day ${g.day}</div>
+      </div>
+      <div class="ch-status">
+        ${g.done?'<div class="badge-mini" style="background:var(--sage);color:white">✓</div>':
+          g.id===4?'<button class="btn b-coral" style="font-size:11px;padding:4px 9px">Mark done</button>':
+          '<div class="badge-mini" style="background:var(--cd);color:var(--tl)">'+g.id+'</div>'}
+      </div>`;
+    gl.appendChild(div);
+  });
+}
+
+// ── AI Coach ──
+const aiReplies={
+  'What do I need for Senior SWE?':'Three gaps based on UBS Singapore\'s current specification.\n\nFirst, Machine Learning at 42% — needs 75%. The AI Trade Monitoring project in the Marketplace is the fastest path. Your Career Forecast (Fast Track) builds this into Month 1.\n\nSecond, Advanced System Design at 60% — needs 80%. The ARB shadow programme in May would get you there.\n\nThird, Risk Domain Knowledge at 58% — needs 70%. Your upcoming Shadow Day with Priya Mehta is already contributing, and the Risk Analytics project would close it fully.\n\nAt your current pace — and with the 100-Day Challenge and Reverse Mentorship running in parallel — I think you are tracking closer to 16 months on the Steady Path, not 20. You are ahead.',
+  'Which forecast route suits me?':'Based on your activity and what you have told me, the Steady Path is the right fit — sustainable, balanced, and leaves room for the breadth-building you have already started through Shadow Days and Reverse Mentorship.\n\nThe Fast Track is achievable but requires a genuine 30% time commitment to two projects simultaneously. That is a lot alongside day-to-day engineering work.\n\nThe Exploratory Path is worth considering if you are still genuinely uncertain between the IB Technology and Group Ops Technology tracks. The Shadow Days you are booking suggest that curiosity is real.\n\nMy recommendation: run the Steady Path as your primary plan, but treat the Shadow Days and Reverse Mentorship as "free" progress toward the Exploratory path. You get both.',
+  'How does Reverse Mentorship help my career?':'Three ways it helps you specifically.\n\nFirst, the AI Translator badge is verified evidence that you can communicate technical concepts to senior stakeholders. That is a genuine differentiator for the Senior SWE panel — most engineers at your stage cannot demonstrate it.\n\nSecond, you are building a direct relationship with a Managing Director at UBS. Sarah Chen will remember you when roles open up in her division or when she is asked for names. That relationship was built on value you provided — not a favour asked.\n\nThird, every Reverse Mentorship session is earning leadership credit on your Skill Graph, which is one of the three categories required for the Senior SWE qualification. You are closing a requirement while doing something no course can replicate.',
+  'What should I do this week?':'Based on your current progress and what is coming up, here is your week.\n\nToday: Complete the AI/ML Foundations module 1 — it is the fastest move toward your Machine Learning gap.\n\nTomorrow: Review the session 2 prep for Sarah Chen (Reverse Mentorship) — your session is on Friday and the plan is already prepared.\n\nThursday: Book the David Koh Shadow Day slot for May — there is only one April slot left with Shreya Rajan if you want an ML-focused shadow before May.\n\nFriday: Session 2 with Sarah Chen. Run the Applied AI session.\n\nThis week completes Goal 3 of your 100-Day Challenge, earns Session 2 credit toward your AI Translator badge, and advances your ML skills simultaneously.',
+  'How does Shadow Day connect to my forecast?':'Shadow Days are the hidden lever in your Forecast that most people underestimate.\n\nOn the Steady Path, each Shadow Day earns you domain knowledge credit on your Skill Graph without requiring a formal project commitment. Your upcoming session with Priya Mehta will move your Risk Domain Knowledge score by approximately 8–10%, which is meaningful toward the 70% threshold required for Senior SWE.\n\nOn the Exploratory Path, four Shadow Days across different divisions are a core requirement — so the ones you are already booking are counting toward that route simultaneously.\n\nIn short: every Shadow Day you do advances both paths at once. It is the most efficient thing you can do in a half day.',
+  'What is the 100-Day Challenge for?':'The 100-Day Challenge exists because the research is clear: employees who feel momentum and direction in their first 100 days are significantly more likely to stay past 18 months.\n\nFor you specifically, it creates a visible narrative around your early career at UBS — something you can talk about in your first formal review, in mentor sessions, and in any internal application. "I completed UBS\'s 100-Day Foundations programme" is a concrete signal of intentionality.\n\nThe 10 goals are also designed to complement the rest of the CIP — they push you toward Shadow Days, cross-team conversations, mentor sessions, and project applications in a structured way rather than leaving those to chance.\n\nYou are at Day 23 and already ahead of pace.',
+  'Build me a plan combining all the CIP features':'Here is a combined 8-month plan that uses every CIP feature.\n\nNow — Month 2: Complete AI/ML Foundations course. Start the AI Trade Monitoring project. Run Reverse Mentorship sessions 2 and 3 with Sarah Chen — earn the AI Translator badge.\n\nMonth 3 — 4: Shadow Day with Shreya Rajan (ML focus). Shadow Day with Priya Mehta (already booked). AWS Professional certification push (you are already 74% there).\n\nMonth 5 — 6: ARB shadow programme (May). Request Al Hansen as second mentor. Complete the Risk Analytics project.\n\nMonth 7 — 8: 100-Day Challenge complete at Day 100 — earn the Foundations badge. Apply for Senior SWE.\n\nEvery action in this plan earns credit on your Skill Graph, advances your Forecast timeline, or builds a relationship. Nothing is busywork.'
+};
+
+function sQ(q){addMsg('u',q);setTimeout(()=>{const r=aiReplies[q]||'Based on your profile and UBS Singapore\'s structures, I would focus on the ML gap first — it unlocks the most doors. The Career Forecast Fast Track and the AI Trade Monitoring project are the two most direct actions right now. Would you like me to build a specific plan?';addMsg('ai',r)},500)}
+function addMsg(role,text){const c=document.getElementById('chat-msgs');const d=document.createElement('div');d.className='msg '+role;d.innerHTML=`<div class="mav">${role==='ai'?'AI':'AS'}</div><div class="mb">${text.replace(/\n/g,'<br>')}</div>`;c.appendChild(d);c.scrollTop=c.scrollHeight}
+function sM(){const inp=document.getElementById('cinp');const t=inp.value.trim();if(!t)return;addMsg('u',t);inp.value='';setTimeout(()=>{addMsg('ai','Based on your Skill Graph and the career forecast you are tracking, I would suggest prioritising the ML gap and the Reverse Mentorship sessions in parallel — both are moving simultaneously and that is genuinely uncommon at your career stage. Want a specific week-by-week breakdown?')},600)}
+function hKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sM()}}
+
+// ── Init ──
+window.addEventListener('DOMContentLoaded',()=>{
+  buildDayGrid();
+  buildGoals();
+});
+</script>
+</body>
+</html>
